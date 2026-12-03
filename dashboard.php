@@ -1,9 +1,13 @@
 <?php
+// TODO : mengambil paramter (GET) contoh : (dashboard?page=dashboard)
 $page = $_GET['page'] ?? 'dashboard';
+
+// TODO : memanggil file koneksi db agar menampilkan data di dashboard (menu) 
+include 'config/koneksi.php';
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
