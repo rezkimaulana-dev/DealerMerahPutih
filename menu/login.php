@@ -1,3 +1,4 @@
+<?php if (!cek_login_status()): ?>
 <h1>Login Admin</h1>
 <hr>
 
@@ -19,3 +20,6 @@
         </tbody>
     </table>
 </form>
+<?php else: ?>
+<button>Logout</button>
+<?php endif; ?>

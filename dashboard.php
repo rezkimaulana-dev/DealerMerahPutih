@@ -2,6 +2,18 @@
 session_start();
 $page = $_GET['page'] ?? 'home';
 include 'config/koneksi.php';
+include 'config/functions.php';
+
+if ($page == 'cek_login') {
+	login($db);
+	$pesan = "Username Password anda Salah.";
+}
+
+if ($page == 'logout') {
+	logout();
+	$pesan = "Logout Berhasil";
+}
+
 ?>
 
 <!DOCTYPE html>

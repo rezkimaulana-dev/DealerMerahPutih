@@ -1,7 +1,9 @@
 <h1>Data Kategori</h1>
 <hr>
 <div class="aksi">
+    <?php if (cek_login_status()): ?>
     <a href="?page=tambah_data_kategori">Tambah Kategori</a>
+    <?php endif; ?>
 </div>
 <table border="1">
     <thead>

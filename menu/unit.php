@@ -1,7 +1,9 @@
 <h1>Daftar Unit Motor</h1>
 <div class="aksi">
     <button>Cetak</button>
-    <a href="?page=tambah_data_unit">Tambah Kategori</a>
+    <?php if (cek_login_status()): ?>
+    <a href="?page=tambah_data_unit">Tambah Unit</a>
+    <?php endif; ?>
     <input type="text" placeholder="Cari Nama unit...">
 </div>
 <hr>
