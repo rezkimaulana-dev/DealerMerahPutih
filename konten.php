@@ -1,24 +1,33 @@
 <?php
 $page = $_GET['page'];
-if($page == 'home') {
-    include 'menu/home.php';
-}
-else if($page == 'unit') {
-    include 'menu/unit.php';
-}
-else if($page == 'kategori') {
-    include 'menu/kategori.php';
-}
-else if($page == 'login') {
-    include 'menu/login.php';
-} 
-else if($page == 'sales') {
-    include 'menu/sales.php';
-}
-else if($page == 'transaksi') {
-    include 'menu/transaksi.php';
-}
-else {
-    http_response_code(404);
+switch ($page) {
+    case 'home':
+        include 'menu/home.php';
+        break;
+    case 'unit':
+        include 'menu/unit.php';
+        break;
+    case 'kategori':
+        include 'menu/kategori.php';
+        break;
+    case 'login':
+        include 'menu/login.php';
+        break;
+    case 'sales':
+        include 'menu/sales.php';
+        break;
+    case 'transaksi':
+        include 'menu/transaksi.php';
+        break;
+    case 'tambah_data_unit':
+        include 'menu/form/form_unit.php';
+        break;
+    case 'tambah_data_kategori':
+        include 'menu/form/form_kategori.php';
+        break;
+    default:
+        include 'menu/home.php'; 
+        break;
+
 }
 ?>

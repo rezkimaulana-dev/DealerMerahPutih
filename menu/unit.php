@@ -1,5 +1,7 @@
-<div class="head">
-    <h1>Daftar Unit Motor</h1>
+<h1>Daftar Unit Motor</h1>
+<div class="aksi">
+    <button>Cetak</button>
+    <a href="?page=tambah_data_unit">Tambah Kategori</a>
     <input type="text" placeholder="Cari Nama unit...">
 </div>
 <hr>
