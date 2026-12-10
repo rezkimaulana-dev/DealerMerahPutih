@@ -24,5 +24,6 @@ include 'config/koneksi.php';
     </div>
     <?php include 'menu.php'; ?>
     <?php include 'konten.php' ?>
+    <?php include 'footer.php' ?>
 </body>
 </html>
