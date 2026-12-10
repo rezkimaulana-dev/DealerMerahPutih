@@ -12,6 +12,12 @@ else if($page == 'kategori') {
 else if($page == 'login') {
     include 'menu/login.php';
 } 
+else if($page == 'sales') {
+    include 'menu/sales.php';
+}
+else if($page == 'transaksi') {
+    include 'menu/transaksi.php';
+}
 else {
     http_response_code(404);
 }
