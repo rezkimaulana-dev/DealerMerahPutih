@@ -81,4 +81,45 @@ function ambil_data_kategori(mysqli $db) {
 		";
 	}
 }
+
+function ambil_data_sales(mysqli $db) {
+	$nomor = 1;
+		$hasil_query = $db->query("SELECT * FROM v_daftar_sales");
+
+	if(!$hasil_query)
+		echo "Ada masalah : ".$db->error;
+	while ( $data_sales = $hasil_query->fetch_assoc() ) {
+		echo "
+			<tr>
+				<td>".$nomor++."</td>
+				<td>$data_sales[id_sales]</td>
+				<td>$data_sales[nama]</td>
+				<td>$data_sales[kontak]</td>
+				<td><button>Edit</button> <button>Delete</button></td>
+			</tr>
+		";
+	}
+}
+
+function ambil_data_transaksi(mysqli $db) {
+	$nomor = 1;
+	$hasil_query = $db->query("SELECT * FROM v_daftar_transaksi");
+
+	if(!$hasil_query)
+		echo "Ada masalah : ".$db->error;
+
+	while ( $data_transaksi = $hasil_query->fetch_assoc() ) {
+		echo "
+			<tr>
+				<td>".$nomor++."</td>
+				<td>$data_transaksi[id_transaksi]</td>
+				<td>$data_transaksi[nama]</td>
+				<td>$data_transaksi[tgl_transaksi]</td>
+				<td>$data_transaksi[harga_beli]</td>
+				<td>$data_transaksi[jenis_pembayaran]</td>
+				<td><button>Edit</button> <button>Delete</button></td>
+			</tr>
+		";
+	}
+}
 ?>

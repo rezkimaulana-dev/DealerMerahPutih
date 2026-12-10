@@ -16,6 +16,9 @@
             <th>Kontak</th>
             <th>Aksi</th>
         </tr>
+        <tbody>
+            <?php ambil_data_sales($db) ?>
+        </tbody>
     </thead>
 </table>
 <?php else: ?>

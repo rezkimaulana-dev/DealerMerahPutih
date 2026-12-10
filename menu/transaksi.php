@@ -19,6 +19,9 @@
             <th>Aksi</th>
         </tr>
     </thead>
+    <tbody>
+        <?php ambil_data_transaksi($db) ?>
+    </tbody>
 </table>
 <?php else: ?>
 <p>Anda Belum Login silahkan login ke <a href="?page=login">Login Page</a></p>
