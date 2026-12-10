@@ -1,5 +1,6 @@
 <?php
 include 'koneksi.php';
+include 'admin/controls/units/edit_unit.php';
 
 function cek_login_status() {
 	error_reporting(E_ALL);
@@ -168,11 +169,6 @@ function ambil_data_transaksi(mysqli $db) {
 }
 
 function edit_data_unit_form(mysqli $db) {
-	$hasil_query = $db->query("SELECT * FROM v_daftar_unit WHERE id_unit = '$_GET[id_unit]'");
-
-	if(!$hasil_query)
-		echo "Ada masalah : ".$db->error;
-	$data_unit = $hasil_query->fetch_assoc();
-	return array_change_key_case($data_unit, CASE_LOWER);
+	return edit_data_unit($db);
 }
 ?>
