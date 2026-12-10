@@ -46,12 +46,7 @@ function logout() {
 
 function ambil_data_unit(mysqli $db) {
 	$nomor = 1; 
-	$hasil_query = $db->query("
-SELECT k.nama_kategori, u.nama_unit, u.kondisi, u.spesifikasi, u.harga, u.status
-FROM unit AS u
-LEFT JOIN kategori AS k ON k.id_kategori = u.id_kategori
-ORDER BY u.nama_unit;
-");
+	$hasil_query = $db->query("SELECT * FROM v_daftar_unit");
 
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
@@ -72,9 +67,7 @@ ORDER BY u.nama_unit;
 
 function ambil_data_kategori(mysqli $db) {
 	$nomor = 1;
-		$hasil_query = $db->query("
-SELECT id_kategori, nama_kategori FROM kategori;
-");
+		$hasil_query = $db->query("SELECT * FROM v_daftar_kategori");
 
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
