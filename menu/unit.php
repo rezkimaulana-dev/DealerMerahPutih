@@ -1,4 +1,7 @@
-<h1>Daftar Unit Motor</h1>
+<div class="head">
+    <h1>Daftar Unit Motor</h1>
+    <input type="text" placeholder="Cari Nama unit...">
+</div>
 <hr>
 <table border="1">
     <thead>
