@@ -12,5 +12,8 @@
             <th>Id Kategori</th>
             <th>Nama Kategori</th>
         </tr>
+        <tbody>
+            <?php ambil_data_kategori($db) ?>
+        </tbody>
     </thead>
 </table>

@@ -14,8 +14,12 @@
             <th>Kategori</th>
             <th>Nama Unit</th>
             <th>Kondisi</th>
+            <th>Spesifikasi</th>
             <th>Harga (Rp)</th>
             <th>Status</th>
         </tr>
     </thead>
+    <tbody>
+        <?php ambil_data_unit($db) ?>
+    </tbody>
 </table>
