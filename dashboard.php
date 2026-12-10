@@ -1,13 +1,7 @@
 <?php
-// TODO : mulai session untuk melakukan pengecekan apakah client login sebagai admin
 session_start();
-
-// TODO : mengambil paramter (GET) contoh : (dashboard?page=dashboard)
-$page = $_GET['page'] ?? 'dashboard';
-
-// TODO : memanggil file koneksi db agar menampilkan data di dashboard (menu) 
+$page = $_GET['page'] ?? 'home';
 include 'config/koneksi.php';
-
 ?>
 
 <!DOCTYPE html>

@@ -1,5 +1,5 @@
 <?php
 // TODO : mengalihkan lokasi index ke dashboard.php menggunakan header()
-header('Location: dashboard.php?page=dashboard');
+header('Location: dashboard.php?page=home');
 exit;
 ?>
