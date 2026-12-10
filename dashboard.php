@@ -5,13 +5,13 @@ include 'config/koneksi.php';
 include 'config/functions.php';
 
 if ($page == 'cek_login') {
-	login($db);
-	$pesan = "Username Password anda Salah.";
+	$pesan = login($db);
+    echo "<script>alert('$pesan');</script>";
 }
 
 if ($page == 'logout') {
-	logout();
-	$pesan = "Logout Berhasil";
+	$pesan = logout();
+    echo "<script>alert('$pesan');</script>";
 }
 
 ?>

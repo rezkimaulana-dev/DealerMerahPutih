@@ -12,21 +12,36 @@ function cek_login_status() {
 };
 
 function login(mysqli $db) {
-	$pass  = md5($_POST['pass']);
-	$user  = $_POST['user'];
-	$hasil = $db->query("SELECT * FROM admin WHERE username = '$user'");
-	$d     = $hasil ? $hasil->fetch_assoc() : null;
+	if (cek_login_status()) {
+		return "Anda Sudah Login!";
+	}
+	else {
+		$pass  = md5($_POST['pass']);
+		$user  = $_POST['user'];
+		$hasil = $db->query("SELECT username, password FROM admin WHERE username = '$user'");
+		$d     = $hasil ? $hasil->fetch_assoc() : null;
 
-	if ($d && $d['password'] == $pass) {
-		$_SESSION['username'] = $d['username'];
-		$_SESSION['password'] = $pass;
-		header('location:admin/dashboard.php?page=home');
-		exit;
+		if ($d && $d['password'] == $pass) {
+			$_SESSION['username'] = $d['username'];
+			$_SESSION['password'] = $pass;
+			header('Location: dashboard.php?page=home');
+			exit;
+		}
+		else {
+			return "Username Password anda Salah.";
+		}
 	}
 };
 
 function logout() {
-	session_destroy();
+	if (cek_login_status()) {
+		session_destroy();
+		header('Location: dashboard.php?page=home');
+		return "Berhasil Logout!";
+	}
+	else {
+		return "Anda sudah Logout sebelumnya!";
+	}
 };
 
 function ambil_data_unit(mysqli $db) {

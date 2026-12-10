@@ -2,16 +2,16 @@
 <h1>Login Admin</h1>
 <hr>
 
-<form action="">
+<form action="?page=cek_login" method="POST">
     <table>
         <tbody>
             <tr>
                 <td>Nama</td>
-                <td><input type="text"></td>
+                <td><input type="text" name="user"></td>
             </tr>
             <tr>
                 <td>Password</td>
-                <td><input type="password"></td>
+                <td><input type="password" name="pass"></td>
             </tr>
             <tr>
                 <td></td>
@@ -21,5 +21,5 @@
     </table>
 </form>
 <?php else: ?>
-<button>Logout</button>
+<a href="?page=logout">Logout</a>
 <?php endif; ?>
