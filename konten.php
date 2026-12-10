@@ -20,6 +20,7 @@ switch ($page) {
         include 'menu/transaksi.php';
         break;
     case 'tambah_data_unit':
+    case 'form_edit_unit':
         include 'menu/form/form_unit.php';
         break;
     case 'tambah_data_kategori':

@@ -44,6 +44,16 @@ function logout() {
 	}
 };
 
+function list_kategori(mysqli $db) {
+	$hasil_query = $db->query("SELECT * FROM v_daftar_kategori");
+
+	if(!$hasil_query)
+		echo "Ada masalah : ".$db->error;
+	while ( $data_kategori = $hasil_query->fetch_assoc() ) {
+		echo "<option value=$data_kategori[nama_kategori]>$data_kategori[nama_kategori]</option>";
+	}
+}
+
 function ambil_data_unit(mysqli $db) {
 	$nomor = 1; 
 	$hasil_query = $db->query("SELECT * FROM v_daftar_unit");
@@ -155,5 +165,14 @@ function ambil_data_transaksi(mysqli $db) {
 			echo "</tr>";
 		};
 	}
+}
+
+function edit_data_unit_form(mysqli $db) {
+	$hasil_query = $db->query("SELECT * FROM v_daftar_unit WHERE id_unit = '$_GET[id_unit]'");
+
+	if(!$hasil_query)
+		echo "Ada masalah : ".$db->error;
+	$data_unit = $hasil_query->fetch_assoc();
+	return array_change_key_case($data_unit, CASE_LOWER);
 }
 ?>
