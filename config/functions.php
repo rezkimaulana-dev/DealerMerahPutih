@@ -60,8 +60,17 @@ function ambil_data_unit(mysqli $db) {
 			<td>$data_unit[spesifikasi]</td>
 			<td>$data_unit[harga]</td>
 			<td>$data_unit[status]</td>
-		</tr>
 		";
+		if (cek_login_status()) {
+			echo "<td>
+				<a href=?page=form_edit_unit&id_unit=$data_unit[id_unit]>Edit</a> 
+				<a href=?page=delete_unit&id_unit=$data_unit[id_unit] 
+				onclick=\"return confirm('Yakin ingin Menghapus $data_unit[nama_unit]?');\">
+				Delete
+				</a> 
+			</td>";
+			echo "</tr>";
+		};
 	};
 };
 
@@ -77,8 +86,17 @@ function ambil_data_kategori(mysqli $db) {
 			<td>".$nomor++."</td>
 			<td>$data_kategori[id_kategori]</td>
 			<td>$data_kategori[nama_kategori]</td>
-		</tr>
 		";
+		if (cek_login_status()) {
+			echo "<td>
+				<a href=?page=form_edit_kategori&id_kategori=$data_kategori[id_kategori]>Edit</a> 
+				<a href=?page=delete_kategori&id_kategori=$data_kategori[id_kategori] 
+				onclick=\"return confirm('Yakin ingin Menghapus $data_kategori[nama_kategori]?');\">
+				Delete
+				</a> 
+			</td>";
+			echo "</tr>";
+		};
 	}
 }
 
@@ -95,9 +113,17 @@ function ambil_data_sales(mysqli $db) {
 				<td>$data_sales[id_sales]</td>
 				<td>$data_sales[nama]</td>
 				<td>$data_sales[kontak]</td>
-				<td><button>Edit</button> <button>Delete</button></td>
-			</tr>
 		";
+		if (cek_login_status()) {
+			echo "<td>
+				<a href=?page=form_edit_sales&id_kategori=$data_sales[id_sales]>Edit</a> 
+				<a href=?page=delete_sales&id_kategori=$data_sales[id_sales] 
+				onclick=\"return confirm('Yakin ingin Menghapus $data_sales[nama]?');\">
+				Delete
+				</a> 
+			</td>";
+			echo "</tr>";
+		};
 	}
 }
 
@@ -117,9 +143,17 @@ function ambil_data_transaksi(mysqli $db) {
 				<td>$data_transaksi[tgl_transaksi]</td>
 				<td>$data_transaksi[harga_beli]</td>
 				<td>$data_transaksi[jenis_pembayaran]</td>
-				<td><button>Edit</button> <button>Delete</button></td>
-			</tr>
 		";
+		if (cek_login_status()) {
+			echo "<td>
+				<a href=?page=form_edit_transaksi&id_transaksi=$data_transaksi[id_transaksi]>Edit</a> 
+				<a href=?page=delete_transaksi&id_transaksi=$data_transaksi[id_transaksi] 
+				onclick=\"return confirm('Yakin ingin Menghapus $data_transaksi[id_transaksi]?');\">
+				Delete
+				</a> 
+			</td>";
+			echo "</tr>";
+		};
 	}
 }
 ?>

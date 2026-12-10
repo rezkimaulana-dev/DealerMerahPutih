@@ -17,6 +17,9 @@
             <th>Spesifikasi</th>
             <th>Harga (Rp)</th>
             <th>Status</th>
+            <?php if (cek_login_status()): ?>
+            <th>Aksi</th>
+            <?php endif; ?>
         </tr>
     </thead>
     <tbody>
