@@ -18,7 +18,11 @@ include 'config/koneksi.php';
     <title>Dealer Merah Putih | Dashboard</title>
 </head>
 <body>
+    <div class="judul">
+        <h2>Dealer Motor Merah Putih</h2>
+        <p>Sistem Informasi dan Administrasi Dealer Motor</p>
+    </div>
     <?php include 'menu.php'; ?>
-    <p>Dashboard</p>
+    <?php include 'konten.php' ?>
 </body>
 </html>
