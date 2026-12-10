@@ -25,6 +25,12 @@ switch ($page) {
     case 'tambah_data_kategori':
         include 'menu/form/form_kategori.php';
         break;
+    case 'tambah_data_sales':
+        include 'menu/form/form_sales.php';
+        break;
+    case 'tambah_data_transaksi':
+        include 'menu/form/form_transaksi.php';
+        break;
     default:
         include 'menu/home.php'; 
         break;

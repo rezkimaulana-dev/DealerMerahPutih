@@ -3,7 +3,7 @@
 <hr>
 
 <div class="aksi">
-    <button>Tambah Transaksi</button>
+    <a href="?page=tambah_data_transaksi">Tambah Sales</a>
     <button>Cetak</button>
 </div>
 

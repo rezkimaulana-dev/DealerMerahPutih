@@ -3,7 +3,7 @@
 <hr>
 
 <div class="aksi">
-    <button>Tambah Sales</button>
+    <a href="?page=tambah_data_sales">Tambah Sales</a>
     <input type="text" placeholder="Cari Sales...">
 </div>
 
