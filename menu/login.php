@@ -21,5 +21,7 @@
     </table>
 </form>
 <?php else: ?>
-<a href="?page=logout">Logout</a>
+<?php 
+    header('Location: dashboard.php?page=logout');   
+?>
 <?php endif; ?>
