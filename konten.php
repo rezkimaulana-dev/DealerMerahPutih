@@ -6,4 +6,13 @@ if($page == 'home') {
 else if($page == 'unit') {
     include 'menu/unit.php';
 }
+else if($page == 'kategori') {
+    include 'menu/kategori.php';
+}
+else if($page == 'login') {
+    include 'menu/login.php';
+} 
+else {
+    http_response_code(404);
+}
 ?>
