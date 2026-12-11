@@ -1,0 +1,12 @@
+* {
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+a {
+  text-decoration: none;
+  margin: 20px 10px;
+}
+
+a:hover {
+  opacity: 0.5;
+}
