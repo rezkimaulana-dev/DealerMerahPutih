@@ -11,8 +11,13 @@ function render_data_kategori(mysqli $db) {
 
 function edit_data_kategori(mysqli $db) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && cek_login_status()) {
-        $id_kategori = $_POST['id_kategori'];
-        $nama_kategori = $_POST['nama_kategori'];
+        $id_kategori = (int) $_POST['id_kategori'];
+        $nama_kategori = (string) $_POST['nama_kategori'] ?? '';
+
+        if ($nama_kategori === '' || $id_kategori <= 0) {
+            header("Location: dashboard.php?page=kategori&error=invalid_id");
+            exit;
+        }
 
         $stmt = $db->prepare("UPDATE kategori SET NAMA_KATEGORI = ? WHERE ID_KATEGORI = ?");
         $stmt->bind_param("si", $nama_kategori, $id_kategori);
