@@ -33,7 +33,17 @@ switch ($page) {
         delete_unit($db);
         break;
     case 'tambah_data_kategori':
+    case 'form_edit_kategori':
         include 'menu/form/form_kategori.php';
+        break;
+    case 'form_tambah_kategori_apply':
+        tambah_kategori($db);
+        break;
+    case 'form_edit_kategori_apply':
+        edit_data_kategori($db);
+        break;
+    case 'delete_kategori':
+        delete_kategori($db);
         break;
     case 'tambah_data_sales':
         include 'menu/form/form_sales.php';

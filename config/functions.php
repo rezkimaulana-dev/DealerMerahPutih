@@ -3,6 +3,9 @@ include 'koneksi.php';
 include 'admin/controls/units/edit_unit.php';
 include 'admin/controls/units/delete_unit.php';
 include 'admin/controls/units/tambah_unit.php';
+include 'admin/controls/categories/edit_kategori.php';
+include 'admin/controls/categories/delete_kategori.php';
+include 'admin/controls/categories/tambah_kategori.php';
 
 function cek_login_status() {
 	error_reporting(E_ALL);
