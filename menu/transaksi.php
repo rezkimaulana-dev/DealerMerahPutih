@@ -11,7 +11,8 @@
     <thead>
         <tr>
             <th>No</th>
-            <th>ID</th>
+            <th>ID Transaksi</th>
+            <th>Nama Unit</th>
             <th>Sales</th>
             <th>Tanggal</th>
             <th>Harga Beli (Rp)</th>

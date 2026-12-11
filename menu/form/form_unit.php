@@ -27,8 +27,7 @@
                 <td>Kategori</td>
                 <td>
                     <select name="id_kategori">
-                        <option value="<?= $data['id_kategori'] ?? '' ?>"><?= $data['nama_kategori'] ?? '' ?></option>
-                        <?php list_kategori($db, $data['nama_kategori'] ?? '') ?>
+                        <?php list_kategori($db, $data['id_kategori'] ?? '' ) ?>
                     </select>
                 </td>
             </tr>

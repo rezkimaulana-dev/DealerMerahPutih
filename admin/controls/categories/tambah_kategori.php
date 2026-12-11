@@ -1,7 +1,7 @@
 <?php
 function tambah_kategori(mysqli $db) {
      if ($_SERVER['REQUEST_METHOD'] === 'POST' && cek_login_status()) {
-        $nama_kategori = $_POST['nama_kategori'];
+        $nama_kategori = $_POST['nama_kategori'] ?? '';
 
         if ($nama_kategori === '') {
             header("Location: dashboard.php?page=kategori&error=invalid_request");

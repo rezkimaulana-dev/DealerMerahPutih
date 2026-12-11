@@ -59,7 +59,16 @@ switch ($page) {
         delete_sales($db);
         break;
     case 'tambah_data_transaksi':
+    case 'form_edit_transaksi':
         include 'menu/form/form_transaksi.php';
+        break;
+    case 'form_tambah_transaksi_apply':
+        break;
+    case 'form_edit_transaksi_apply':
+        edit_data_transaksi($db);
+        break;
+    case 'delete_transaksi':
+        delete_transaksi($db);
         break;
     default:
         include 'menu/home.php'; 
