@@ -1,4 +1,4 @@
-<?php $data = render_data_kategori($db) ?>
+<?php if (cek_login_status()): $data = render_data_kategori($db) ?>
 
 <h1>Form Tambah Kategori</h1>
 <hr>
@@ -30,3 +30,4 @@
         </tbody>
     </table>
 </form>
+<?php endif; ?>

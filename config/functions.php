@@ -15,8 +15,8 @@ include 'admin/controls/transactions/tambah_transaksi.php';
 
 function cek_login_status() {
 	error_reporting(E_ALL);
-    if((empty($_SESSION['username']) || empty($_SESSION['password']))) return true;
-	else return false;
+    if((empty($_SESSION['username']) || empty($_SESSION['password']))) return false;
+	else return true;
 };
 
 function login(mysqli $db) {

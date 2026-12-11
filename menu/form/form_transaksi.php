@@ -1,7 +1,8 @@
 <?php 
-$data = render_data_transaksi($db);
-date_default_timezone_set('Asia/Makassar');
-$hari_ini = date('Y-m-d');
+if (cek_login_status()):
+    $data = render_data_transaksi($db);
+    date_default_timezone_set('Asia/Makassar');
+    $hari_ini = date('Y-m-d');
 ?>
 
 <h1>Form Tambah / Ubah Transaksi</h1>
@@ -55,3 +56,4 @@ $hari_ini = date('Y-m-d');
         </tbody>
     </table>
 </form>
+<?php endif; ?>

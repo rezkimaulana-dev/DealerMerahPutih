@@ -1,4 +1,6 @@
 <h1>Daftar Unit Motor</h1>
+<hr>
+
 <div class="aksi">
     <button>Cetak</button>
     <?php if (cek_login_status()): ?>
@@ -6,7 +8,6 @@
     <?php endif; ?>
     <input type="text" placeholder="Cari Nama unit...">
 </div>
-<hr>
 <table border="1">
     <thead>
         <tr>

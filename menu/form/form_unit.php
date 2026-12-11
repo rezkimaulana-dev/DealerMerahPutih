@@ -1,4 +1,4 @@
-<?php $data = render_data_unit($db); ?>
+<?php if (cek_login_status()): $data = render_data_unit($db); ?>
 
 <h1>Form Tambah / Ubah Unit</h1>
 <hr>
@@ -69,3 +69,4 @@
         </tbody>
     </table>
 </form>
+<?php endif; ?>
