@@ -1,10 +1,32 @@
 <?php
-function edit_data_unit(mysqli $db) {
+function render_data_unit(mysqli $db) {
     $hasil_query = $db->query("SELECT * FROM v_daftar_unit WHERE id_unit = '$_GET[id_unit]'");
 
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
 	$data_unit = $hasil_query->fetch_assoc();
+    if (!$data_unit) return header('Location: dashboard.php?page=home');
 	return array_change_key_case($data_unit, CASE_LOWER);
+}
+
+function edit_data_unit(mysqli $db) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && cek_login_status()) {
+        $id_kategori = $_POST['id_kategori'];
+        $id_unit = $_POST['id_unit'] ?? '';
+        $nama_unit = $_POST['nama_unit'] ?? '';
+        $kondisi = $_POST['kondisi'] ?? '';
+        $spesifikasi = $_POST['spesifikasi'] ?? '';
+        $harga = $_POST['harga'] ?? '';
+        $status = $_POST['status_unit'] ?? '';
+
+        $stmt = $db->prepare("UPDATE unit SET ID_KATEGORI = ?, NAMA_UNIT = ?, KONDISI = ?, SPESIFIKASI = ?, HARGA = ?, STATUS = ? WHERE ID_UNIT = ?");
+        $stmt->bind_param("isssisi", $id_kategori, $nama_unit, $kondisi, $spesifikasi, $harga, $status, $id_unit);
+        $stmt->execute();
+        if (!$stmt->execute()) {
+            die("Gagal update: " . $stmt->error);
+        }
+        header("Location: dashboard.php?page=form_edit_unit&id_unit=$id_unit");
+        exit;
+    }
 }
 ?>

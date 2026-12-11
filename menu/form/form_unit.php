@@ -6,35 +6,47 @@
     <table>
         <tbody>
             <tr>
+                <td>ID Unit</td>
+                <td><input type="number" value="<?php echo "$data[id_unit]"; ?>" name="id_unit" readonly></td>
+            </tr>
+            <tr>
                 <td>Kategori</td>
                 <td>
-                    <select name="kategori" id="kategori_set">
-                        <option value="<?php echo "$data[nama_kategori]"; ?>"><?php echo "$data[nama_kategori]"; ?></option>
-                        <?php list_kategori($db) ?>
+                    <select name="id_kategori">
+                        <option value="<?php echo "$data[id_kategori]"; ?>">(<?php echo "$data[id_kategori]"; ?>) - <?php echo "$data[nama_kategori]"; ?></option>
+                        <?php list_kategori($db, $data['nama_kategori']) ?>
                     </select>
                 </td>
             </tr>
             <tr>
                 <td>Nama Unit</td>
-                <td><input type="text" value="<?php echo "$data[nama_unit]"; ?>"></td>
+                <td><input type="text" value="<?php echo "$data[nama_unit]"; ?>" name="nama_unit"></td>
             </tr>
             <tr>
                 <td>Kondisi</td>
-                <td><input type="text" value="<?php echo "$data[kondisi]"; ?>"></td>
+                <td><select name="kondisi">
+                    <?php status_kondisi($data['kondisi']) ?>
+                </select></td>
             </tr>
             <tr>
                 <td>Spesifikasi</td>
-                <td><textarea><?php echo "$data[spesifikasi]"; ?></textarea>
+                <td><textarea name="spesifikasi"><?php echo "$data[spesifikasi]"; ?></textarea>
             </tr>
             <tr>
                 <td>Harga (Rp)</td>
-                <td><input type="text" value="<?php echo "$data[harga]"; ?>"></td>
+                <td><input type="number" value="<?php echo "$data[harga]"; ?>" name="harga"></td>
+            </tr>
+            <tr>
+                <td>Status</td>
+                <td><select name="status_unit">
+                    <?php status_unit($data['status']) ?>
+                </select></td>
             </tr>
             <tr>
                 <td></td>
                 <td>
                     <button>Simpan</button>
-                    <button>Batal</button>
+                    <a href="?page=unit">Back</a>
                 </td>
             </tr>
         </tbody>

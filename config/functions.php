@@ -45,14 +45,36 @@ function logout() {
 	}
 };
 
-function list_kategori(mysqli $db) {
-	$hasil_query = $db->query("SELECT * FROM v_daftar_kategori");
+function list_kategori(mysqli $db, string $aktif) {
+    $hasil_query = $db->query("SELECT id_kategori, nama_kategori FROM v_daftar_kategori");
 
-	if(!$hasil_query)
-		echo "Ada masalah : ".$db->error;
-	while ( $data_kategori = $hasil_query->fetch_assoc() ) {
-		echo "<option value=$data_kategori[nama_kategori]>$data_kategori[nama_kategori]</option>";
-	}
+    if (!$hasil_query) 
+        echo "Ada masalah : " . $db->error;
+    while ($data_kategori = $hasil_query->fetch_assoc()) {
+        $id   = $data_kategori['id_kategori'];
+        $nama = $data_kategori['nama_kategori'];
+        $selected = ($id == $aktif) ? 'selected' : '';
+		if ($nama == $aktif) continue;
+        echo "<option value=\"$id\" $selected>($id) - $nama</option>";
+    }
+}
+
+function status_unit(string $aktif) {
+    $opsi = ['Tersedia', 'Terjual'];
+
+    foreach ($opsi as $status) {
+        $selected = ($aktif === $status) ? ' selected' : '';
+        echo "<option value=\"{$status}\"{$selected}>{$status}</option>\n";
+    }
+}
+
+function status_kondisi(string $aktif) {
+    $opsi = ['Baru', 'Second'];
+
+    foreach ($opsi as $status) {
+        $selected = ($aktif === $status) ? ' selected' : '';
+        echo "<option value=\"{$status}\"{$selected}>{$status}</option>\n";
+    }
 }
 
 function ambil_data_unit(mysqli $db) {
@@ -169,6 +191,7 @@ function ambil_data_transaksi(mysqli $db) {
 }
 
 function edit_data_unit_form(mysqli $db) {
-	return edit_data_unit($db);
+	if (!cek_login_status()) return;
+	return render_data_unit($db);
 }
 ?>
