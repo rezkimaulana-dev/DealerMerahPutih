@@ -21,10 +21,10 @@ function edit_data_unit(mysqli $db) {
 
         $stmt = $db->prepare("UPDATE unit SET ID_KATEGORI = ?, NAMA_UNIT = ?, KONDISI = ?, SPESIFIKASI = ?, HARGA = ?, STATUS = ? WHERE ID_UNIT = ?");
         $stmt->bind_param("isssisi", $id_kategori, $nama_unit, $kondisi, $spesifikasi, $harga, $status, $id_unit);
-        $stmt->execute();
         if (!$stmt->execute()) {
-            die("Gagal update: " . $stmt->error);
+            die("Gagal update data: " . $stmt->error);
         }
+        $stmt->close();
         header("Location: dashboard.php?page=form_edit_unit&id_unit=$id_unit");
         exit;
     }

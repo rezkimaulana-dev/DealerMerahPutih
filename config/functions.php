@@ -1,6 +1,7 @@
 <?php
 include 'koneksi.php';
 include 'admin/controls/units/edit_unit.php';
+include 'admin/controls/units/delete_unit.php';
 
 function cek_login_status() {
 	error_reporting(E_ALL);

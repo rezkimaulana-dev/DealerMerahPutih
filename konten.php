@@ -23,6 +23,9 @@ switch ($page) {
     case 'form_edit_unit':
         include 'menu/form/form_unit.php';
         break;
+    case 'delete_unit':
+        delete_unit($db);
+        break;
     case 'form_edit_unit_apply':
         edit_data_unit($db);
         break;
