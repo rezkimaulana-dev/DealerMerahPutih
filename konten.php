@@ -63,6 +63,7 @@ switch ($page) {
         include 'menu/form/form_transaksi.php';
         break;
     case 'form_tambah_transaksi_apply':
+        tambah_transaksi($db);
         break;
     case 'form_edit_transaksi_apply':
         edit_data_transaksi($db);
