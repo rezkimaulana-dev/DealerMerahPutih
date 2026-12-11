@@ -20,8 +20,7 @@
         </tbody>
     </table>
 </form>
-<?php else: ?>
-<?php 
-    header('Location: dashboard.php?page=logout');   
-?>
-<?php endif; ?>
+<?php else:
+    header('Location: dashboard.php?page=logout');
+    exit;
+endif; ?>
