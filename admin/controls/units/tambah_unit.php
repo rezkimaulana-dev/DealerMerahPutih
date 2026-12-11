@@ -13,8 +13,8 @@ function tambah_unit(mysqli $db) {
             header("Location: dashboard.php?page=unit&error=invalid_request");
             exit;
         }
-        $sql = "INSERT INTO unit (ID_ADMIN, ID_KATEGORI, NAMA_UNIT, KONDISI, SPESIFIKASI, HARGA, STATUS) VALUES (?, ?, ?, ?, ?, ?, ?)";
-        $stmt = $db->prepare($sql);
+        $hasil_query = "INSERT INTO unit (ID_ADMIN, ID_KATEGORI, NAMA_UNIT, KONDISI, SPESIFIKASI, HARGA, STATUS) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $db->prepare($hasil_query);
         if (!$stmt) {
             header("Location: dashboard.php?page=unit&error=query_prepare");
             exit;

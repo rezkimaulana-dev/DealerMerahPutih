@@ -3,13 +3,19 @@
 <h1>Form Tambah Kategori</h1>
 <hr>
 
+<?php if (!empty($data['id_kategori'])): ?>
 <form action="?page=form_edit_kategori_apply" method="POST">
+<?php else: ?>
+<form action="?page=form_tambah_kategori_apply" method="POST">
+<?php endif; ?>
     <table>
         <tbody>
+            <?php if (!empty($data['id_kategori'])): ?>
             <tr>
                 <td>ID Kategori</td>
                 <td><input type="number" value="<?= $data['id_kategori'] ?? '' ?>" name="id_kategori" readonly></td>
             </tr>
+            <?php endif; ?>
             <tr>
                 <td>Nama Kategori</td>
                 <td><input type="text" value="<?= $data['nama_kategori'] ?? '' ?>" name="nama_kategori"></td>
