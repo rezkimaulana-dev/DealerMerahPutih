@@ -14,9 +14,14 @@ function edit_data_transaksi(mysqli $db) {
     $id_transaksi = $_POST['id_transaksi'];
     $id_unit = $_POST['id_unit'];
     $id_sales = $_POST['id_sales'];
-    $tgl_transaksi = $_POST['tgl_transaksi'];
+    $tgl_transaksi = $_POST['tgl_transaksi'] ?? '';
     $harga_beli = $_POST['harga_beli'];
-    $jenis_pembayaran = $_POST['jenis_pembayaran'];
+    $jenis_pembayaran = $_POST['jenis_pembayaran'] ?? '';
+
+    if ($id_unit <= 0 || $id_sales <= 0 || $tgl_transaksi === '' || $harga_beli <= 0 || $jenis_pembayaran === '') {
+        header("Location: dashboard.php?page=transaksi&error=invalid_id");
+        exit;
+    }
 
     $stmt = $db->prepare("UPDATE transaksi SET ID_UNIT = ?, ID_SALES = ?, TGL_TRANSAKSI = ?, HARGA_BELI = ?, JENIS_PEMBAYARAN = ? WHERE ID_TRANSAKSI = ?");
     $stmt->bind_param("iisisi", $id_unit, $id_sales, $tgl_transaksi, $harga_beli, $jenis_pembayaran, $id_transaksi);
