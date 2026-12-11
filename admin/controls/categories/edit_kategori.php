@@ -15,7 +15,7 @@ function edit_data_kategori(mysqli $db) {
         $nama_kategori = (string) $_POST['nama_kategori'] ?? '';
 
         if ($nama_kategori === '' || $id_kategori <= 0) {
-            header("Location: dashboard.php?page=kategori&error=invalid_id");
+            header("Location: dashboard.php?page=kategori&error=invalid_request");
             exit;
         }
 
