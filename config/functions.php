@@ -15,12 +15,8 @@ include 'admin/controls/transactions/tambah_transaksi.php';
 
 function cek_login_status() {
 	error_reporting(E_ALL);
-    if(empty($_SESSION['username']) || empty($_SESSION['password'])) {
-		return false;
-	}
-    else {
-		return true;
-	}
+    if((empty($_SESSION['username']) || empty($_SESSION['password']))) return true;
+	else return false;
 };
 
 function login(mysqli $db) {
@@ -31,10 +27,10 @@ function login(mysqli $db) {
 		$pass  = md5($_POST['pass']);
 		$user  = $_POST['user'];
 		$hasil = $db->query("SELECT username, password FROM admin WHERE username = '$user'");
-		$d     = $hasil ? $hasil->fetch_assoc() : null;
+		$data  = $hasil ? $hasil->fetch_assoc() : null;
 
-		if ($d && $d['password'] == $pass) {
-			$_SESSION['username'] = $d['username'];
+		if ($data && $data['password'] == $pass) {
+			$_SESSION['username'] = $data['username'];
 			$_SESSION['password'] = $pass;
 			header('Location: dashboard.php?page=home');
 			exit;
