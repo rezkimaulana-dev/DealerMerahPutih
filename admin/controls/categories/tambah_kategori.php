@@ -11,7 +11,7 @@ function tambah_kategori(mysqli $db) {
         $hasil_query = "INSERT INTO kategori (NAMA_KATEGORI) VALUES (?)";
         $stmt = $db->prepare($hasil_query);
         if (!$stmt) {
-            header("Location: dashboard.php?page=unit&error=query_prepare");
+            header("Location: dashboard.php?page=kategori&error=query_prepare");
             exit;
         }
         $stmt->bind_param( "s", $nama_kategori );

@@ -49,6 +49,9 @@ switch ($page) {
     case 'form_edit_sales':
         include 'menu/form/form_sales.php';
         break;
+    case 'form_tambah_sales_apply':
+        tambah_sales($db);
+        break;
     case 'form_edit_sales_apply':
         edit_data_sales($db);
         break;
