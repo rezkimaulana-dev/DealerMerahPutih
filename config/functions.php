@@ -2,6 +2,7 @@
 include 'koneksi.php';
 include 'admin/controls/units/edit_unit.php';
 include 'admin/controls/units/delete_unit.php';
+include 'admin/controls/units/tambah_unit.php';
 
 function cek_login_status() {
 	error_reporting(E_ALL);
@@ -56,7 +57,7 @@ function list_kategori(mysqli $db, string $aktif) {
         $nama = $data_kategori['nama_kategori'];
         $selected = ($id == $aktif) ? 'selected' : '';
 		if ($nama == $aktif) continue;
-        echo "<option value=\"$id\" $selected>($id) - $nama</option>";
+        echo "<option value=\"$id\" $selected>$nama</option>";
     }
 }
 
@@ -191,8 +192,13 @@ function ambil_data_transaksi(mysqli $db) {
 	}
 }
 
-function edit_data_unit_form(mysqli $db) {
-	if (!cek_login_status()) return;
-	return render_data_unit($db);
+function ambil_data_admin(mysqli $db) {
+	$hasil_query = $db->query("SELECT id_admin, nama FROM admin");
+
+	if(!$hasil_query)
+		echo "Ada masalah : ".$db->error;
+	while ( $data_admin = $hasil_query->fetch_assoc() ) {
+		echo "<option value=$data_admin[id_admin]>$data_admin[id_admin] - $data_admin[nama]</option>";
+	}
 }
 ?>

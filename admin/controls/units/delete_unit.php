@@ -1,5 +1,5 @@
 <?php
-function delete_unit(mysqli $db): void {
+function delete_unit(mysqli $db) {
     if (cek_login_status() && !empty($_GET['id_unit'])) {
         $id_unit = $_GET['id_unit'];
         

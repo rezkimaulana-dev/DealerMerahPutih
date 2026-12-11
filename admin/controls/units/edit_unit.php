@@ -1,11 +1,11 @@
 <?php
 function render_data_unit(mysqli $db) {
+    if (empty($_GET['id_unit'])) return null;
     $hasil_query = $db->query("SELECT * FROM v_daftar_unit WHERE id_unit = '$_GET[id_unit]'");
 
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
 	$data_unit = $hasil_query->fetch_assoc();
-    if (!$data_unit) return header('Location: dashboard.php?page=home');
 	return array_change_key_case($data_unit, CASE_LOWER);
 }
 
