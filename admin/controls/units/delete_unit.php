@@ -18,7 +18,7 @@ function delete_unit(mysqli $db) {
         } catch (mysqli_sql_exception $e) {
             $stmt->close();
             if ($e->getCode() === 1451) {
-                header("Location: dashboard.php?page=unit&error=unit_dipakai_transaksi");
+                header("Location: dashboard.php?page=unit&error=restrict_issue_unit");
                 exit;
             }
             throw $e;
