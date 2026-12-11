@@ -12,8 +12,13 @@ function render_data_sales(mysqli $db) {
 function edit_data_sales(mysqli $db) {
   if ($_SERVER['REQUEST_METHOD'] === 'POST' && cek_login_status()) {
       $id_sales = $_POST['id_sales'];
-      $nama_sales = $_POST['nama_sales'];
-      $kontak = $_POST['kontak'];
+      $nama_sales = $_POST['nama_sales'] ?? '';
+      $kontak = $_POST['kontak'] ?? '';
+
+      if ($nama_sales === '' || $kontak === '' || $id_sales <= 0) {
+          header("Location: dashboard.php?page=sales&error=invalid_request");
+          exit;
+      }
 
       $stmt = $db->prepare("UPDATE sales SET NAMA = ?, KONTAK = ? WHERE ID_SALES = ?");
       $stmt->bind_param("ssi", $nama_sales, $kontak, $id_sales);
@@ -31,5 +36,5 @@ function edit_data_sales(mysqli $db) {
           exit;
       }
   };
-}
+};
 ?>
