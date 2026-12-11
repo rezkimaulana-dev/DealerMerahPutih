@@ -1,7 +1,7 @@
 <h1>Selamat Datang di Dealer Motor</h1>
 <div class="banner">
     <div class="gambar">
-        <img src="" alt="Ilustrasi Foto Dealer">
+        <img src="config/assets/images.jpeg" alt="Ilustrasi Foto Dealer">
     </div>
     <div class="informasi">
         <h3>Sistem Informasi Dealer Motor</h3>

@@ -25,12 +25,17 @@ if ($page == 'logout') {
     <link rel="stylesheet" href="config/styles/styles.css">
 </head>
 <body>
-    <div class="judul">
+    <div>
+        <img src="config/assets/logo_dealer.png" alt="Logo Dealer">
+        <div class="judul">
         <h2>Dealer Motor Merah Putih</h2>
         <p>Sistem Informasi dan Administrasi Dealer Motor</p>
+        </div>
     </div>
     <?php include 'menu.php'; ?>
-    <?php include 'konten.php' ?>
+    <main>
+        <?php include 'konten.php' ?>
+    </main>
     <?php include 'footer.php' ?>
 </body>
 </html>
