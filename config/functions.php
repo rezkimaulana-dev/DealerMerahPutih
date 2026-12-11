@@ -6,6 +6,9 @@ include 'admin/controls/units/tambah_unit.php';
 include 'admin/controls/categories/edit_kategori.php';
 include 'admin/controls/categories/delete_kategori.php';
 include 'admin/controls/categories/tambah_kategori.php';
+include 'admin/controls/sales/edit_sales.php';
+include 'admin/controls/sales/delete_sales.php';
+include 'admin/controls/sales/tambah_sales.php';
 
 function cek_login_status() {
 	error_reporting(E_ALL);
@@ -154,8 +157,8 @@ function ambil_data_sales(mysqli $db) {
 		";
 		if (cek_login_status()) {
 			echo "<td>
-				<a href=?page=form_edit_sales&id_kategori=$data_sales[id_sales]>Edit</a> 
-				<a href=?page=delete_sales&id_kategori=$data_sales[id_sales] 
+				<a href=?page=form_edit_sales&id_sales=$data_sales[id_sales]>Edit</a> 
+				<a href=?page=delete_sales&id_sales=$data_sales[id_sales] 
 				onclick=\"return confirm('Yakin ingin Menghapus $data_sales[nama]?');\">
 				Delete
 				</a> 

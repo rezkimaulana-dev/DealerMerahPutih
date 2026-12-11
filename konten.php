@@ -46,7 +46,14 @@ switch ($page) {
         delete_kategori($db);
         break;
     case 'tambah_data_sales':
+    case 'form_edit_sales':
         include 'menu/form/form_sales.php';
+        break;
+    case 'form_edit_sales_apply':
+        edit_data_sales($db);
+        break;
+    case 'delete_sales':
+        delete_sales($db);
         break;
     case 'tambah_data_transaksi':
         include 'menu/form/form_transaksi.php';
