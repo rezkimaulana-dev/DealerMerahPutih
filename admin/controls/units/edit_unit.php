@@ -24,9 +24,16 @@ function edit_data_unit(mysqli $db) {
         if (!$stmt->execute()) {
             die("Gagal update data: " . $stmt->error);
         }
-        $stmt->close();
-        header("Location: dashboard.php?page=form_edit_unit&id_unit=$id_unit");
-        exit;
+        try {
+            $stmt->execute();
+            $stmt->close();
+            header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}");
+            exit;
+        } catch (mysqli_sql_exception $e) {
+            $stmt->close();
+            header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}&error=update_failed");
+            exit;
+        }
     }
 }
 ?>
