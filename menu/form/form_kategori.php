@@ -1,7 +1,13 @@
 <?php if (cek_login_status()): $data = render_data_kategori($db) ?>
 
-<h1>Form Tambah Kategori</h1>
-<hr>
+<section class="page-card form-card">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Inventaris</span>
+            <h1>Form Tambah / Ubah Kategori</h1>
+            <p>Masukkan nama kategori untuk mengelompokkan unit motor.</p>
+        </div>
+    </div>
 
 <?php if (!empty($data['id_kategori'])): ?>
 <form action="?page=form_edit_kategori_apply" method="POST">
@@ -30,4 +36,5 @@
         </tbody>
     </table>
 </form>
+</section>
 <?php endif; ?>

@@ -94,27 +94,38 @@ function status_pembayaran(string $aktif) {
 
 function ambil_data_unit(mysqli $db) {
 	$nomor = 1; 
+	$isAdmin = cek_login_status();
 	$hasil_query = $db->query("SELECT * FROM v_daftar_unit");
 
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
 	while( $data_unit = $hasil_query->fetch_assoc() ) {
+		$conditionClass = strtolower((string) $data_unit['kondisi']) === 'baru'
+			? 'unit-badge--new'
+			: 'unit-badge--used';
+		$statusClass = match (strtolower((string) $data_unit['status'])) {
+			'tersedia' => 'unit-badge--available',
+			'terjual' => 'unit-badge--sold',
+			default => 'unit-badge--neutral',
+		};
+		$formattedPrice = number_format((float) $data_unit['harga'], 0, ',', '.');
+
 		echo "
-		<tr>
+		<tr class='unit-row".($isAdmin ? " unit-row--admin" : "")."'>
 			<td>".$nomor++."</td>
 			<td>$data_unit[nama_kategori]</td>
-			<td>$data_unit[nama_unit]</td>
-			<td>$data_unit[kondisi]</td>
-			<td>$data_unit[spesifikasi]</td>
-			<td>$data_unit[harga]</td>
-			<td>$data_unit[status]</td>
+			<td class='unit-name'><strong>$data_unit[nama_unit]</strong></td>
+			<td><span class='unit-badge $conditionClass'>$data_unit[kondisi]</span></td>
+			<td class='unit-spec'>$data_unit[spesifikasi]</td>
+			<td class='unit-price'><span>Rp</span> <span>$formattedPrice</span></td>
+			<td><span class='unit-badge $statusClass'>$data_unit[status]</span></td>
 		";
-		if (cek_login_status()) {
-			echo "<td>
-				<a href=?page=form_edit_unit&id_unit=$data_unit[id_unit]>Edit</a> 
-				<a href=?page=delete_unit&id_unit=$data_unit[id_unit] 
+		if ($isAdmin) {
+			echo "<td class='actions-cell'>
+				<a href=?page=form_edit_unit&id_unit=$data_unit[id_unit] aria-label='Edit unit' title='Edit unit'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
+				<a href=?page=delete_unit&id_unit=$data_unit[id_unit] aria-label='Hapus unit' title='Hapus unit'
 				onclick=\"return confirm('Yakin ingin Menghapus $data_unit[nama_unit]?');\">
-				Delete
+				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";
 			echo "</tr>";
@@ -132,15 +143,15 @@ function ambil_data_kategori(mysqli $db) {
 		echo "
 		<tr>
 			<td>".$nomor++."</td>
-			<td>$data_kategori[id_kategori]</td>
-			<td>$data_kategori[nama_kategori]</td>
+			<td class='category-id'>$data_kategori[id_kategori]</td>
+			<td class='category-name'><strong>$data_kategori[nama_kategori]</strong></td>
 		";
 		if (cek_login_status()) {
-			echo "<td>
-				<a href=?page=form_edit_kategori&id_kategori=$data_kategori[id_kategori]>Edit</a> 
-				<a href=?page=delete_kategori&id_kategori=$data_kategori[id_kategori] 
+			echo "<td class='actions-cell'>
+				<a href=?page=form_edit_kategori&id_kategori=$data_kategori[id_kategori] aria-label='Edit kategori' title='Edit kategori'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
+				<a href=?page=delete_kategori&id_kategori=$data_kategori[id_kategori] aria-label='Hapus kategori' title='Hapus kategori'
 				onclick=\"return confirm('Yakin ingin Menghapus $data_kategori[nama_kategori]?');\">
-				Delete
+				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";
 			echo "</tr>";
@@ -158,16 +169,16 @@ function ambil_data_sales(mysqli $db) {
 		echo "
 			<tr>
 				<td>".$nomor++."</td>
-				<td>$data_sales[id_sales]</td>
-				<td>$data_sales[nama]</td>
+				<td class='sales-id'>$data_sales[id_sales]</td>
+				<td class='sales-name'><strong>$data_sales[nama]</strong></td>
 				<td>$data_sales[kontak]</td>
 		";
 		if (cek_login_status()) {
-			echo "<td>
-				<a href=?page=form_edit_sales&id_sales=$data_sales[id_sales]>Edit</a> 
-				<a href=?page=delete_sales&id_sales=$data_sales[id_sales] 
+			echo "<td class='actions-cell'>
+				<a href=?page=form_edit_sales&id_sales=$data_sales[id_sales] aria-label='Edit sales' title='Edit sales'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
+				<a href=?page=delete_sales&id_sales=$data_sales[id_sales] aria-label='Hapus sales' title='Hapus sales'
 				onclick=\"return confirm('Yakin ingin Menghapus $data_sales[nama]?');\">
-				Delete
+				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";
 			echo "</tr>";
@@ -183,22 +194,29 @@ function ambil_data_transaksi(mysqli $db) {
 		echo "Ada masalah : ".$db->error;
 
 	while ( $data_transaksi = $hasil_query->fetch_assoc() ) {
+		$formattedPrice = number_format((float) $data_transaksi['harga_beli'], 0, ',', '.');
+		$paymentClass = match (strtolower((string) $data_transaksi['jenis_pembayaran'])) {
+			'cash', 'tunai' => 'payment-badge--cash',
+			'kredit' => 'payment-badge--credit',
+			default => 'payment-badge--neutral',
+		};
+
 		echo "
 			<tr>
 				<td>".$nomor++."</td>
-				<td>$data_transaksi[id_transaksi]</td>
-				<td>$data_transaksi[nama_unit]</td>
+				<td class='transaction-id'><strong>$data_transaksi[id_transaksi]</strong></td>
+				<td class='transaction-unit'><strong>$data_transaksi[nama_unit]</strong></td>
 				<td>$data_transaksi[nama]</td>
-				<td>$data_transaksi[tgl_transaksi]</td>
-				<td>$data_transaksi[harga_beli]</td>
-				<td>$data_transaksi[jenis_pembayaran]</td>
+				<td class='transaction-date'>$data_transaksi[tgl_transaksi]</td>
+				<td class='transaction-price'>Rp $formattedPrice</td>
+				<td><span class='payment-badge $paymentClass'>$data_transaksi[jenis_pembayaran]</span></td>
 		";
 		if (cek_login_status()) {
-			echo "<td>
-				<a href=?page=form_edit_transaksi&id_transaksi=$data_transaksi[id_transaksi]>Edit</a> 
-				<a href=?page=delete_transaksi&id_transaksi=$data_transaksi[id_transaksi] 
+			echo "<td class='actions-cell'>
+				<a href=?page=form_edit_transaksi&id_transaksi=$data_transaksi[id_transaksi] aria-label='Edit transaksi' title='Edit transaksi'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
+				<a href=?page=delete_transaksi&id_transaksi=$data_transaksi[id_transaksi] aria-label='Hapus transaksi' title='Hapus transaksi'
 				onclick=\"return confirm('Yakin ingin Menghapus $data_transaksi[id_transaksi]?');\">
-				Delete
+				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";
 			echo "</tr>";

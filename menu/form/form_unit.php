@@ -1,7 +1,13 @@
 <?php if (cek_login_status()): $data = render_data_unit($db); ?>
 
-<h1>Form Tambah / Ubah Unit</h1>
-<hr>
+<section class="page-card form-card">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Inventaris</span>
+            <h1>Form Tambah / Ubah Unit</h1>
+            <p>Lengkapi informasi unit motor yang akan disimpan ke inventaris dealer.</p>
+        </div>
+    </div>
 <?php if (!empty($data['id_unit'])): ?>
 <form action="?page=form_edit_unit_apply" method="POST">
 <?php else: ?>
@@ -69,4 +75,5 @@
         </tbody>
     </table>
 </form>
+</section>
 <?php endif; ?>

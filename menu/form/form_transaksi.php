@@ -5,8 +5,14 @@ if (cek_login_status()):
     $hari_ini = date('Y-m-d');
 ?>
 
-<h1>Form Tambah / Ubah Transaksi</h1>
-<hr>
+<section class="page-card form-card">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Penjualan</span>
+            <h1>Form Tambah / Ubah Transaksi</h1>
+            <p>Catat unit, sales, tanggal, harga, dan metode pembayaran.</p>
+        </div>
+    </div>
 <?php if(!empty($_GET['id_transaksi'])): ?>
 <form action="?page=form_edit_transaksi_apply" method="POST">
 <?php else: ?>
@@ -56,4 +62,5 @@ if (cek_login_status()):
         </tbody>
     </table>
 </form>
+</section>
 <?php endif; ?>

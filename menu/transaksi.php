@@ -1,29 +1,49 @@
 <?php if (cek_login_status()): ?>
-<h1>Riwayat Transaksi Penjualan</h1>
-<hr>
+<section class="page-card">
+    <div class="page-heading">
+        <div>
+            <h1>Riwayat Transaksi</h1>
+            <p>Catatan penjualan unit motor yang ditangani oleh tim sales.</p>
+        </div>
+        <div class="page-actions">
+            <button class="button button--secondary" type="button" onclick="window.print()">
+                <svg class="icon" aria-hidden="true"><use href="config/assets/icons.svg#print"></use></svg>
+                Cetak
+            </button>
+            <a class="button button--primary" href="?page=tambah_data_transaksi">
+                <svg class="icon" aria-hidden="true"><use href="config/assets/icons.svg#add"></use></svg>
+                Tambah Transaksi
+            </a>
+        </div>
+    </div>
 
-<div class="aksi">
-    <a href="?page=tambah_data_transaksi">Tambah Transaksi</a>
-    <button>Cetak</button>
-</div>
-
-<table border="1">
-    <thead>
-        <tr>
-            <th>No</th>
-            <th>ID Transaksi</th>
-            <th>Nama Unit</th>
-            <th>Sales</th>
-            <th>Tanggal</th>
-            <th>Harga Beli (Rp)</th>
-            <th>Pembayaran</th>
-            <th>Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php ambil_data_transaksi($db) ?>
-    </tbody>
-</table>
+    <div class="table-wrapper">
+        <table class="data-table transaction-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>ID Transaksi</th>
+                    <th>Nama Unit</th>
+                    <th>Sales</th>
+                    <th>Tanggal</th>
+                    <th>Harga Beli</th>
+                    <th>Pembayaran</th>
+                    <th class="actions-column">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php ambil_data_transaksi($db) ?>
+            </tbody>
+        </table>
+    </div>
+</section>
 <?php else: ?>
-<p>Anda Belum Login silahkan login ke <a href="?page=login">Login Page</a></p>
+<section class="page-card access-notice">
+    <h1>Login diperlukan</h1>
+    <p>Silakan masuk untuk melihat dan mengelola riwayat transaksi.</p>
+    <a class="button button--primary" href="?page=login">
+        <svg class="icon" aria-hidden="true"><use href="config/assets/icons.svg#login"></use></svg>
+        Login Admin
+    </a>
+</section>
 <?php endif; ?>

@@ -1,7 +1,13 @@
 <?php if (cek_login_status()): $data = render_data_sales($db) ?>
 
-<h1>Form Tambah / Ubah Data Sales</h1>
-<hr>
+<section class="page-card form-card">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Administrasi</span>
+            <h1>Form Tambah / Ubah Data Sales</h1>
+            <p>Lengkapi identitas dan informasi kontak tenaga penjual.</p>
+        </div>
+    </div>
 <?php if(!empty($_GET['id_sales'])): ?>
 <form action="?page=form_edit_sales_apply" method="POST">
 <?php else: ?>
@@ -33,4 +39,5 @@
         </tbody>
     </table>
 </form>
+</section>
 <?php endif; ?>
