@@ -17,7 +17,7 @@
         </div>
     </div>
 
-    <div class="table-wrapper">
+    <div class="table-wrapper mobile-card-wrapper">
         <table class="data-table transaction-table">
             <thead>
                 <tr>

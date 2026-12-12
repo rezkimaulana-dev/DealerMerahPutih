@@ -12,7 +12,7 @@
         <?php endif; ?>
     </div>
 
-    <div class="table-wrapper">
+    <div class="table-wrapper mobile-card-wrapper">
         <table class="data-table category-table">
             <thead>
                 <tr>

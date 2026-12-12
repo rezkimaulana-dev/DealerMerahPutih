@@ -94,33 +94,33 @@ function status_pembayaran(string $aktif) {
 
 function ambil_data_unit(mysqli $db) {
 	$nomor = 1; 
-	$isAdmin = cek_login_status();
+	$is_admin = cek_login_status();
 	$hasil_query = $db->query("SELECT * FROM v_daftar_unit");
 
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
 	while( $data_unit = $hasil_query->fetch_assoc() ) {
-		$conditionClass = strtolower((string) $data_unit['kondisi']) === 'baru'
+		$condition_class = strtolower((string) $data_unit['kondisi']) === 'baru'
 			? 'unit-badge--new'
 			: 'unit-badge--used';
-		$statusClass = match (strtolower((string) $data_unit['status'])) {
+		$status_class = match (strtolower((string) $data_unit['status'])) {
 			'tersedia' => 'unit-badge--available',
 			'terjual' => 'unit-badge--sold',
 			default => 'unit-badge--neutral',
 		};
-		$formattedPrice = number_format((float) $data_unit['harga'], 0, ',', '.');
+		$formatted_price = number_format((float) $data_unit['harga'], 0, ',', '.');
 
 		echo "
-		<tr class='unit-row".($isAdmin ? " unit-row--admin" : "")."'>
+		<tr class='unit-row".($is_admin ? " unit-row--admin" : "")."'>
 			<td>".$nomor++."</td>
 			<td>$data_unit[nama_kategori]</td>
 			<td class='unit-name'><strong>$data_unit[nama_unit]</strong></td>
-			<td><span class='unit-badge $conditionClass'>$data_unit[kondisi]</span></td>
+			<td><span class='unit-badge $condition_class'>$data_unit[kondisi]</span></td>
 			<td class='unit-spec'>$data_unit[spesifikasi]</td>
-			<td class='unit-price'><span>Rp</span> <span>$formattedPrice</span></td>
-			<td><span class='unit-badge $statusClass'>$data_unit[status]</span></td>
+			<td class='unit-price'><span>Rp</span> <span>$formatted_price</span></td>
+			<td><span class='unit-badge $status_class'>$data_unit[status]</span></td>
 		";
-		if ($isAdmin) {
+		if ($is_admin) {
 			echo "<td class='actions-cell'>
 				<a href=?page=form_edit_unit&id_unit=$data_unit[id_unit] aria-label='Edit unit' title='Edit unit'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
 				<a href=?page=delete_unit&id_unit=$data_unit[id_unit] aria-label='Hapus unit' title='Hapus unit'
@@ -166,12 +166,34 @@ function ambil_data_sales(mysqli $db) {
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
 	while ( $data_sales = $hasil_query->fetch_assoc() ) {
+		$contact = (string) $data_sales['kontak'];
+		$contact_digits = preg_replace('/\D+/', '', $contact);
+		$whatsapp_number = $contact_digits;
+		if (str_starts_with($whatsapp_number, '0')) {
+			$whatsapp_number = '62' . substr($whatsapp_number, 1);
+		} elseif (str_starts_with($whatsapp_number, '8')) {
+			$whatsapp_number = '62' . $whatsapp_number;
+		}
+		$contact_html = htmlspecialchars($contact, ENT_QUOTES, 'UTF-8');
+		$contact_tag = $whatsapp_number !== '' ? 'a' : 'span';
+		$contact_href = $whatsapp_number !== ''
+			? " href='https://wa.me/$whatsapp_number' target='_blank' rel='noopener noreferrer'"
+			: '';
+		$contact_label = $whatsapp_number !== ''
+			? " aria-label='Hubungi sales melalui WhatsApp: $contact_html'"
+			: '';
+		$contact_icon = $whatsapp_number !== ''
+			? "<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#phone'></use></svg>"
+			: '';
 		echo "
 			<tr>
 				<td>".$nomor++."</td>
 				<td class='sales-id'>$data_sales[id_sales]</td>
 				<td class='sales-name'><strong>$data_sales[nama]</strong></td>
-				<td>$data_sales[kontak]</td>
+				<td><$contact_tag class='sales-whatsapp'$contact_href$contact_label>
+					$contact_icon
+					<span>$contact_html</span>
+				</$contact_tag></td>
 		";
 		if (cek_login_status()) {
 			echo "<td class='actions-cell'>
@@ -194,8 +216,8 @@ function ambil_data_transaksi(mysqli $db) {
 		echo "Ada masalah : ".$db->error;
 
 	while ( $data_transaksi = $hasil_query->fetch_assoc() ) {
-		$formattedPrice = number_format((float) $data_transaksi['harga_beli'], 0, ',', '.');
-		$paymentClass = match (strtolower((string) $data_transaksi['jenis_pembayaran'])) {
+		$formatted_price = number_format((float) $data_transaksi['harga_beli'], 0, ',', '.');
+		$payment_class = match (strtolower((string) $data_transaksi['jenis_pembayaran'])) {
 			'cash', 'tunai' => 'payment-badge--cash',
 			'kredit' => 'payment-badge--credit',
 			default => 'payment-badge--neutral',
@@ -208,8 +230,8 @@ function ambil_data_transaksi(mysqli $db) {
 				<td class='transaction-unit'><strong>$data_transaksi[nama_unit]</strong></td>
 				<td>$data_transaksi[nama]</td>
 				<td class='transaction-date'>$data_transaksi[tgl_transaksi]</td>
-				<td class='transaction-price'>Rp $formattedPrice</td>
-				<td><span class='payment-badge $paymentClass'>$data_transaksi[jenis_pembayaran]</span></td>
+				<td class='transaction-price'>Rp $formatted_price</td>
+				<td><span class='payment-badge $payment_class'>$data_transaksi[jenis_pembayaran]</span></td>
 		";
 		if (cek_login_status()) {
 			echo "<td class='actions-cell'>
