@@ -11,6 +11,10 @@
     $unit_image_alt = !empty($data['nama_unit'])
         ? 'Pratinjau gambar ' . $data['nama_unit']
         : 'Pratinjau gambar unit';
+    $harga_unit_raw = (string) ($data['harga'] ?? '');
+    $harga_unit_display = $harga_unit_raw === ''
+        ? ''
+        : number_format((float) $harga_unit_raw, 0, ',', '.');
 ?>
 
 <section class="page-card form-card">
@@ -68,7 +72,21 @@
             </tr>
             <tr>
                 <td>Harga (Rp)</td>
-                <td><input type="number" value="<?= $data['harga'] ?? '' ?>" name="harga"></td>
+                <td>
+                    <input
+                        type="text"
+                        id="harga-unit-display"
+                        value="<?= htmlspecialchars($harga_unit_display, ENT_QUOTES, 'UTF-8') ?>"
+                        inputmode="numeric"
+                        oninput="formatUang(this, 'harga-unit-raw')"
+                    >
+                    <input
+                        type="hidden"
+                        id="harga-unit-raw"
+                        name="harga"
+                        value="<?= htmlspecialchars($harga_unit_raw, ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                </td>
             </tr>
             <tr>
                 <td>Status</td>

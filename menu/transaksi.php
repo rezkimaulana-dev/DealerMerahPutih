@@ -6,7 +6,7 @@
             <p>Catatan penjualan unit motor yang ditangani oleh tim sales.</p>
         </div>
         <div class="page-actions">
-            <button class="button button--secondary" type="button" onclick="window.print()">
+            <button class="button button--secondary" type="button" onclick="printData()">
                 <svg class="icon" aria-hidden="true"><use href="config/assets/icons.svg#print"></use></svg>
                 Cetak
             </button>

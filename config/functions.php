@@ -84,7 +84,7 @@ function status_kondisi(string $aktif) {
 }
 
 function status_pembayaran(string $aktif) {
-    $opsi = ['Cash', 'Kredit'];
+    $opsi = ['Tunia', 'Kredit'];
 
     foreach ($opsi as $status) {
         $selected = ($aktif === $status) ? ' selected' : '';
@@ -268,7 +268,7 @@ function ambil_data_transaksi(mysqli $db) {
 	while ( $data_transaksi = $hasil_query->fetch_assoc() ) {
 		$formatted_price = number_format((float) $data_transaksi['harga_beli'], 0, ',', '.');
 		$payment_class = match (strtolower((string) $data_transaksi['jenis_pembayaran'])) {
-			'cash', 'tunai' => 'payment-badge--cash',
+			'tunai' => 'payment-badge--tunai',
 			'kredit' => 'payment-badge--credit',
 			default => 'payment-badge--neutral',
 		};
@@ -284,7 +284,7 @@ function ambil_data_transaksi(mysqli $db) {
 				<td>$data_transaksi[nama]</td>
 				<td class='transaction-date'>$data_transaksi[tgl_transaksi]</td>
 				<td class='transaction-price'>Rp $formatted_price</td>
-				<td><span class='payment-badge $payment_class'>$data_transaksi[jenis_pembayaran]</span></td>
+				<td><span class='payment-badge $payment_class'>● $data_transaksi[jenis_pembayaran]</span></td>
 		";
 		if (cek_login_status()) {
 			echo "<td class='actions-cell'>

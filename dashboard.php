@@ -3,17 +3,16 @@ session_start();
 $page = $_GET['page'] ?? 'home';
 include 'config/koneksi.php';
 include 'config/functions.php';
+$pesan_alert = null;
 $jenis_error = $_GET['error'] ?? '';
 $pesan_error = is_string($jenis_error) ? pesan_error($jenis_error) : null;
 
 if ($page == 'cek_login') {
-	$pesan = login($db);
-    echo "<script>alert('$pesan');</script>";
+	$pesan_alert = login($db);
 }
 
 if ($page == 'logout') {
-	$pesan = logout();
-    echo "<script>alert('$pesan');</script>";
+	$pesan_alert = logout();
 }
 
 ?>
@@ -24,9 +23,15 @@ if ($page == 'logout') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dealer Merah Putih | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="config/styles/styles.css">
 </head>
-<body class="<?= $page === 'login' && !cek_login_status() ? 'login-page' : '' ?>">
+<body
+    class="<?= $page === 'login' && !cek_login_status() ? 'login-page' : '' ?>"
+    data-alert-message="<?= htmlspecialchars($pesan_alert ?? '', ENT_QUOTES, 'UTF-8') ?>"
+>
     <header class="site-header">
         <div class="site-header__inner">
             <a class="brand-header" href="?page=home">
@@ -88,127 +93,8 @@ if ($page == 'logout') {
         </form>
     </dialog>
     <?php include 'footer.php' ?>
-    <script>
-        const navToggle = document.querySelector('.mobile-nav-toggle');
-        const primaryNav = document.querySelector('.primary-nav');
-        const errorDialog = document.querySelector('#error-dialog');
-        const confirmDialog = document.querySelector('#confirm-dialog');
-        const confirmMessage = document.querySelector('#confirm-dialog-message');
-        const confirmTitle = document.querySelector('#confirm-dialog-title');
-        const confirmItem = document.querySelector('#confirm-dialog-item');
-        const confirmName = document.querySelector('#confirm-dialog-name');
-        const confirmMeta = document.querySelector('#confirm-dialog-meta');
-        const confirmPrice = document.querySelector('#confirm-dialog-price');
-        const confirmSubmit = document.querySelector('#confirm-dialog-submit');
-        const confirmClose = document.querySelector('.confirm-dialog__close');
-        let pendingConfirmationUrl = null;
-
-        if (errorDialog instanceof HTMLDialogElement) {
-            errorDialog.showModal();
-        }
-
-        if (
-            confirmDialog instanceof HTMLDialogElement
-            && confirmMessage
-            && confirmTitle
-            && confirmItem
-            && confirmName
-            && confirmMeta
-            && confirmPrice
-            && confirmSubmit
-            && confirmClose
-        ) {
-            document.querySelectorAll('[data-confirm]').forEach((link) => {
-                link.addEventListener('click', (event) => {
-                    event.preventDefault();
-                    pendingConfirmationUrl = link.href;
-                    confirmMessage.textContent =
-                        link.getAttribute('data-confirm-message')
-                        ?? link.getAttribute('data-confirm')
-                        ?? '';
-                    confirmTitle.textContent = link.getAttribute('data-confirm-title') ?? 'Hapus data?';
-                    confirmName.textContent = link.getAttribute('data-confirm-name') ?? '';
-                    confirmMeta.textContent = link.getAttribute('data-confirm-meta') ?? '';
-                    confirmPrice.textContent = link.getAttribute('data-confirm-price') ?? '';
-                    confirmItem.hidden = !confirmName.textContent;
-                    confirmPrice.hidden = !confirmPrice.textContent;
-                    confirmSubmit.textContent = link.getAttribute('data-confirm-action') ?? 'Hapus';
-                    confirmDialog.returnValue = '';
-                    confirmDialog.showModal();
-                });
-            });
-
-            confirmDialog.addEventListener('close', () => {
-                const shouldProceed = confirmDialog.returnValue === 'confirm';
-                const targetUrl = pendingConfirmationUrl;
-                pendingConfirmationUrl = null;
-
-                if (shouldProceed && targetUrl) {
-                    window.location.assign(targetUrl);
-                }
-            });
-
-            confirmClose.addEventListener('click', () => confirmDialog.close('cancel'));
-        }
-
-        if (navToggle && primaryNav) {
-            navToggle.addEventListener('click', () => {
-                const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-                navToggle.setAttribute('aria-expanded', String(!isExpanded));
-                navToggle.setAttribute('aria-label', isExpanded ? 'Buka navigasi' : 'Tutup navigasi');
-                primaryNav.classList.toggle('is-open', !isExpanded);
-            });
-        }
-
-        document.querySelectorAll('[data-table-search]').forEach((searchInput) => {
-            const table = searchInput.closest('.page-card')?.querySelector('.data-table');
-            if (!table) return;
-
-            searchInput.addEventListener('input', () => {
-                const query = searchInput.value.trim().toLocaleLowerCase('id');
-                table.querySelectorAll('tbody tr').forEach((row) => {
-                    row.hidden = !row.textContent.toLocaleLowerCase('id').includes(query);
-                });
-            });
-        });
-
-        document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
-            const passwordInput = document.getElementById(toggle.getAttribute('aria-controls'));
-            const iconUse = toggle.querySelector('use');
-            if (!passwordInput || !iconUse) return;
-
-            toggle.addEventListener('click', () => {
-                const isPassword = passwordInput.type === 'password';
-                passwordInput.type = isPassword ? 'text' : 'password';
-                toggle.setAttribute('aria-pressed', String(isPassword));
-                toggle.setAttribute('aria-label', isPassword ? 'Sembunyikan password' : 'Tampilkan password');
-                iconUse.setAttribute(
-                    'href',
-                    isPassword
-                        ? 'config/assets/icons.svg#visibility_off'
-                        : 'config/assets/icons.svg#visibility'
-                );
-            });
-        });
-
-        document.querySelectorAll('[data-image-preview]').forEach((input) => {
-            const preview = document.getElementById(input.getAttribute('data-image-preview'));
-            if (!preview) return;
-
-            input.addEventListener('change', () => {
-                const file = input.files?.[0];
-                if (!file || !file.type.startsWith('image/')) return;
-
-                const reader = new FileReader();
-                reader.addEventListener('load', () => {
-                    if (typeof reader.result === 'string') {
-                        preview.src = reader.result;
-                        preview.classList.remove('unit-image-preview--placeholder');
-                    }
-                });
-                reader.readAsDataURL(file);
-            });
-        });
-    </script>
+    <script src="config/js/dashboard.js"></script>
+    <script src="config/js/format.js"></script>
+    <script src="config/js/print.js"></script>
 </body>
 </html>

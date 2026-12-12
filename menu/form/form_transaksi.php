@@ -3,6 +3,8 @@ if (cek_login_status()):
     $data = render_data_transaksi($db);
     date_default_timezone_set('Asia/Makassar');
     $hari_ini = date('Y-m-d');
+    $harga_transaksi_raw = (string) ($data['harga_beli'] ?? '0');
+    $harga_transaksi_display = number_format((float) $harga_transaksi_raw, 0, ',', '.');
 ?>
 
 <section class="page-card form-card">
@@ -44,7 +46,21 @@ if (cek_login_status()):
             </tr>
             <tr>
                 <td>Harga Beli (Rp)</td>
-                <td><input type="number" value="<?= $data['harga_beli'] ?? '0' ?>" name="harga_beli"></td>
+                <td>
+                    <input
+                        type="text"
+                        id="harga-transaksi-display"
+                        value="<?= htmlspecialchars($harga_transaksi_display, ENT_QUOTES, 'UTF-8') ?>"
+                        inputmode="numeric"
+                        oninput="formatUang(this, 'harga-transaksi-raw')"
+                    >
+                    <input
+                        type="hidden"
+                        id="harga-transaksi-raw"
+                        name="harga_beli"
+                        value="<?= htmlspecialchars($harga_transaksi_raw, ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                </td>
             </tr>
             <tr>
                 <td>Jenis Pembayaran</td>
