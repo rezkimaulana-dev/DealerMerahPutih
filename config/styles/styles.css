@@ -536,6 +536,27 @@ form textarea:focus {
   font-weight: 700;
 }
 
+.unit-name__content {
+  display: flex;
+  min-width: 180px;
+  align-items: center;
+  gap: 12px;
+}
+
+.unit-name__content strong {
+  min-width: 0;
+}
+
+.unit-thumbnail {
+  width: 64px;
+  height: 56px;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-low);
+  object-fit: cover;
+}
+
 .unit-table .unit-spec {
   color: var(--color-muted);
   font-size: 0.84rem;
@@ -971,6 +992,58 @@ form textarea:focus {
   max-width: 100%;
 }
 
+.unit-image-field {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-low);
+}
+
+.unit-image-preview {
+  display: block;
+  width: 220px;
+  height: 144px;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  object-fit: cover;
+}
+
+.unit-image-preview--placeholder {
+  padding: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.unit-image-field__controls {
+  min-width: 0;
+  flex: 1;
+}
+
+.unit-image-field__controls label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.unit-image-field__controls input[type="file"] {
+  min-height: 0;
+  padding: 8px;
+  background: var(--color-surface);
+  font-size: 0.84rem;
+}
+
+.unit-image-field__controls p {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
 main form table,
 main form tbody {
   display: block;
@@ -1190,6 +1263,18 @@ form a:hover {
     padding: 10px 14px;
   }
 
+  .unit-image-field {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .unit-image-preview {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
   .brand-logo {
     width: 44px;
     height: 44px;
@@ -1368,6 +1453,25 @@ form a:hover {
 
   .unit-table tbody td.unit-name strong {
     font-size: 1rem;
+  }
+
+  .unit-name__content {
+    min-width: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .unit-thumbnail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .unit-thumbnail--placeholder {
+    padding: 4px;
+    background: #fff;
+    object-fit: contain;
   }
 
   .unit-table tbody td.unit-spec {

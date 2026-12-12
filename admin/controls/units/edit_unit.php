@@ -18,41 +18,66 @@ function edit_data_unit(mysqli $db) {
         $spesifikasi = $_POST['spesifikasi'] ?? '';
         $harga = $_POST['harga'];
         $status = $_POST['status_unit'] ?? '';
-        $file      = $_FILES['gambar'] ?? null;
+        $file = $_FILES['gambar'] ?? null;
+        $upload_error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
+        $has_new_image = $upload_error !== UPLOAD_ERR_NO_FILE;
 
-        if ($id_kategori <= 0 || $nama_unit === '' || $kondisi === '' || $status === '' || !$file || $file['error'] !== UPLOAD_ERR_OK) {
+        if ($id_kategori <= 0 || $nama_unit === '' || $kondisi === '' || $status === '') {
             header("Location: dashboard.php?page=unit&error=invalid_id");
             exit;
         }
 
-        $allowed_ext = ['jpg', 'jpeg', 'png', 'webp'];
-        $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-        $max_size = 2 * 1024 * 1024; // 2 MB
+        $gambar = null;
+        if ($has_new_image) {
+            if ($upload_error !== UPLOAD_ERR_OK) {
+                header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}&error=invalid_request");
+                exit;
+            }
 
-        if (!in_array($ext, $allowed_ext, true)) {
-            die('Format gambar tidak didukung.');
-        }
-        if ($file['size'] > $max_size) {
-            die('Ukuran gambar maksimal 2 MB.');
-        }
-        $folder = 'config/assets/';
-        if (!is_dir($folder)) {
-            mkdir($folder, 0755, true);
-        }
-        $gambar = uniqid('unit_', true) . '.' . $ext;
-        $tujuan    = $folder . $gambar;
+            $allowed_ext = ['jpg', 'jpeg', 'png', 'webp'];
+            $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+            $max_size = 2 * 1024 * 1024;
 
-        if (!move_uploaded_file($file['tmp_name'], $tujuan)) {
-            die('Gagal memindahkan file gambar.');
+            if (!in_array($ext, $allowed_ext, true) || $file['size'] > $max_size) {
+                header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}&error=invalid_request");
+                exit;
+            }
+
+            $folder = 'config/assets/';
+            if (!is_dir($folder) && !mkdir($folder, 0755, true)) {
+                header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}&error=update_failed");
+                exit;
+            }
+
+            $gambar = uniqid('unit_', true) . '.' . $ext;
+            $tujuan = $folder . $gambar;
+            if (!move_uploaded_file($file['tmp_name'], $tujuan)) {
+                header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}&error=update_failed");
+                exit;
+            }
         }
 
-        $stmt = $db->prepare("UPDATE unit SET ID_KATEGORI = ?, NAMA_UNIT = ?, KONDISI = ?, SPESIFIKASI = ?, HARGA = ?, STATUS = ?, GAMBAR = ? WHERE ID_UNIT = ?");
-        $stmt->bind_param("isssissi", $id_kategori, $nama_unit, $kondisi, $spesifikasi, $harga, $status, $gambar, $id_unit);
-        if (!$stmt->execute()) {
-            die("Gagal update data: " . $stmt->error);
+        $query = $has_new_image
+            ? "UPDATE unit SET ID_KATEGORI = ?, NAMA_UNIT = ?, KONDISI = ?, SPESIFIKASI = ?, HARGA = ?, STATUS = ?, GAMBAR = ? WHERE ID_UNIT = ?"
+            : "UPDATE unit SET ID_KATEGORI = ?, NAMA_UNIT = ?, KONDISI = ?, SPESIFIKASI = ?, HARGA = ?, STATUS = ? WHERE ID_UNIT = ?";
+        $stmt = $db->prepare($query);
+        if (!$stmt) {
+            header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}&error=query_prepare");
+            exit;
         }
+
+        if ($has_new_image) {
+            $stmt->bind_param("isssissi", $id_kategori, $nama_unit, $kondisi, $spesifikasi, $harga, $status, $gambar, $id_unit);
+        } else {
+            $stmt->bind_param("isssisi", $id_kategori, $nama_unit, $kondisi, $spesifikasi, $harga, $status, $id_unit);
+        }
+
         try {
-            $stmt->execute();
+            if (!$stmt->execute()) {
+                $stmt->close();
+                header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}&error=update_failed");
+                exit;
+            }
             $stmt->close();
             header("Location: dashboard.php?page=form_edit_unit&id_unit={$id_unit}");
             exit;

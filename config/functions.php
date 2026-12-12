@@ -127,12 +127,26 @@ function ambil_data_unit(mysqli $db) {
 		$unit_name_html = htmlspecialchars((string) $data_unit['nama_unit'], ENT_QUOTES, 'UTF-8');
 		$unit_category_html = htmlspecialchars((string) $data_unit['nama_kategori'], ENT_QUOTES, 'UTF-8');
 		$unit_condition_html = htmlspecialchars((string) $data_unit['kondisi'], ENT_QUOTES, 'UTF-8');
+		$unit_image_name = basename((string) ($data_unit['gambar'] ?? ''));
+		$unit_image_src = 'config/assets/logo_dealer.png';
+		$unit_image_is_placeholder = true;
+		if ($unit_image_name !== '' && is_file(__DIR__ . '/assets/' . $unit_image_name)) {
+			$unit_image_src = 'config/assets/' . rawurlencode($unit_image_name);
+			$unit_image_is_placeholder = false;
+		}
+		$unit_thumbnail_class = $unit_image_is_placeholder ? ' unit-thumbnail--placeholder' : '';
+		$unit_image_alt = htmlspecialchars('Foto ' . (string) $data_unit['nama_unit'], ENT_QUOTES, 'UTF-8');
 
 		echo "
 		<tr class='unit-row".($is_admin ? " unit-row--admin" : "")."'>
 			<td>".$nomor++."</td>
 			<td>$data_unit[nama_kategori]</td>
-			<td class='unit-name'><strong>$data_unit[nama_unit]</strong></td>
+			<td class='unit-name'>
+				<div class='unit-name__content'>
+					<img class='unit-thumbnail$unit_thumbnail_class' src='$unit_image_src' alt='$unit_image_alt' loading='lazy'>
+					<strong>$data_unit[nama_unit]</strong>
+				</div>
+			</td>
 			<td><span class='unit-badge $condition_class'>$data_unit[kondisi]</span></td>
 			<td class='unit-spec'>$data_unit[spesifikasi]</td>
 			<td class='unit-price'><span>Rp</span> <span>$formatted_price</span></td>

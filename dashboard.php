@@ -190,6 +190,25 @@ if ($page == 'logout') {
                 );
             });
         });
+
+        document.querySelectorAll('[data-image-preview]').forEach((input) => {
+            const preview = document.getElementById(input.getAttribute('data-image-preview'));
+            if (!preview) return;
+
+            input.addEventListener('change', () => {
+                const file = input.files?.[0];
+                if (!file || !file.type.startsWith('image/')) return;
+
+                const reader = new FileReader();
+                reader.addEventListener('load', () => {
+                    if (typeof reader.result === 'string') {
+                        preview.src = reader.result;
+                        preview.classList.remove('unit-image-preview--placeholder');
+                    }
+                });
+                reader.readAsDataURL(file);
+            });
+        });
     </script>
 </body>
 </html>
