@@ -92,6 +92,21 @@ function status_pembayaran(string $aktif) {
     }
 }
 
+function pesan_error(string $jenis_error): ?string {
+    return match ($jenis_error) {
+        'invalid_request' => 'Permintaan tidak valid. Periksa kembali data yang dimasukkan.',
+        'query_prepare' => 'Sistem gagal menyiapkan penyimpanan data. Silakan coba kembali.',
+        'insert_failed' => 'Data gagal disimpan. Periksa kembali isian dan coba lagi.',
+        'update_failed' => 'Perubahan gagal disimpan. Silakan coba kembali.',
+        'invalid_id' => 'Data yang dipilih tidak valid atau sudah tidak tersedia.',
+        'restrict_issue_unit' => 'Unit tidak dapat dihapus karena masih digunakan dalam transaksi.',
+        'restrict_issue_sales' => 'Sales tidak dapat dihapus karena masih terkait dengan transaksi.',
+        'restrict_issue_category' => 'Kategori tidak dapat dihapus karena masih digunakan oleh unit.',
+        'restrict_issue_transaction' => 'Transaksi tidak dapat dihapus karena masih memiliki keterkaitan dengan data lain.',
+        default => null,
+    };
+}
+
 function ambil_data_unit(mysqli $db) {
 	$nomor = 1; 
 	$is_admin = cek_login_status();
@@ -109,6 +124,9 @@ function ambil_data_unit(mysqli $db) {
 			default => 'unit-badge--neutral',
 		};
 		$formatted_price = number_format((float) $data_unit['harga'], 0, ',', '.');
+		$unit_name_html = htmlspecialchars((string) $data_unit['nama_unit'], ENT_QUOTES, 'UTF-8');
+		$unit_category_html = htmlspecialchars((string) $data_unit['nama_kategori'], ENT_QUOTES, 'UTF-8');
+		$unit_condition_html = htmlspecialchars((string) $data_unit['kondisi'], ENT_QUOTES, 'UTF-8');
 
 		echo "
 		<tr class='unit-row".($is_admin ? " unit-row--admin" : "")."'>
@@ -124,7 +142,13 @@ function ambil_data_unit(mysqli $db) {
 			echo "<td class='actions-cell'>
 				<a href=?page=form_edit_unit&id_unit=$data_unit[id_unit] aria-label='Edit unit' title='Edit unit'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
 				<a href=?page=delete_unit&id_unit=$data_unit[id_unit] aria-label='Hapus unit' title='Hapus unit'
-				onclick=\"return confirm('Yakin ingin Menghapus $data_unit[nama_unit]?');\">
+				data-confirm='Yakin ingin menghapus unit $unit_name_html?'
+				data-confirm-title='Hapus Unit Motor?'
+				data-confirm-message='Apakah Anda yakin ingin menghapus unit berikut dari daftar stok? Data yang sudah dihapus tidak dapat dikembalikan.'
+				data-confirm-name='$unit_name_html'
+				data-confirm-meta='Kategori: $unit_category_html · Kondisi: $unit_condition_html'
+				data-confirm-price='Rp $formatted_price'
+				data-confirm-action='Hapus Unit'>
 				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";
@@ -140,6 +164,7 @@ function ambil_data_kategori(mysqli $db) {
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
 	while ( $data_kategori = $hasil_query->fetch_assoc() ) {
+		$category_name_html = htmlspecialchars((string) $data_kategori['nama_kategori'], ENT_QUOTES, 'UTF-8');
 		echo "
 		<tr>
 			<td>".$nomor++."</td>
@@ -150,7 +175,12 @@ function ambil_data_kategori(mysqli $db) {
 			echo "<td class='actions-cell'>
 				<a href=?page=form_edit_kategori&id_kategori=$data_kategori[id_kategori] aria-label='Edit kategori' title='Edit kategori'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
 				<a href=?page=delete_kategori&id_kategori=$data_kategori[id_kategori] aria-label='Hapus kategori' title='Hapus kategori'
-				onclick=\"return confirm('Yakin ingin Menghapus $data_kategori[nama_kategori]?');\">
+				data-confirm='Yakin ingin menghapus kategori $category_name_html?'
+				data-confirm-title='Hapus Kategori?'
+				data-confirm-message='Data kategori yang dihapus tidak dapat dikembalikan.'
+				data-confirm-name='$category_name_html'
+				data-confirm-meta='ID Kategori: $data_kategori[id_kategori]'
+				data-confirm-action='Hapus Kategori'>
 				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";
@@ -185,6 +215,7 @@ function ambil_data_sales(mysqli $db) {
 		$contact_icon = $whatsapp_number !== ''
 			? "<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#phone'></use></svg>"
 			: '';
+		$sales_name_html = htmlspecialchars((string) $data_sales['nama'], ENT_QUOTES, 'UTF-8');
 		echo "
 			<tr>
 				<td>".$nomor++."</td>
@@ -199,7 +230,12 @@ function ambil_data_sales(mysqli $db) {
 			echo "<td class='actions-cell'>
 				<a href=?page=form_edit_sales&id_sales=$data_sales[id_sales] aria-label='Edit sales' title='Edit sales'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
 				<a href=?page=delete_sales&id_sales=$data_sales[id_sales] aria-label='Hapus sales' title='Hapus sales'
-				onclick=\"return confirm('Yakin ingin Menghapus $data_sales[nama]?');\">
+				data-confirm='Yakin ingin menghapus sales $sales_name_html?'
+				data-confirm-title='Hapus Sales?'
+				data-confirm-message='Data sales yang dihapus tidak dapat dikembalikan.'
+				data-confirm-name='$sales_name_html'
+				data-confirm-meta='ID Sales: $data_sales[id_sales]'
+				data-confirm-action='Hapus Sales'>
 				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";
@@ -222,6 +258,9 @@ function ambil_data_transaksi(mysqli $db) {
 			'kredit' => 'payment-badge--credit',
 			default => 'payment-badge--neutral',
 		};
+		$transaction_id_html = htmlspecialchars((string) $data_transaksi['id_transaksi'], ENT_QUOTES, 'UTF-8');
+		$transaction_unit_html = htmlspecialchars((string) $data_transaksi['nama_unit'], ENT_QUOTES, 'UTF-8');
+		$transaction_date_html = htmlspecialchars((string) $data_transaksi['tgl_transaksi'], ENT_QUOTES, 'UTF-8');
 
 		echo "
 			<tr>
@@ -237,7 +276,13 @@ function ambil_data_transaksi(mysqli $db) {
 			echo "<td class='actions-cell'>
 				<a href=?page=form_edit_transaksi&id_transaksi=$data_transaksi[id_transaksi] aria-label='Edit transaksi' title='Edit transaksi'><svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#edit'></use></svg></a>
 				<a href=?page=delete_transaksi&id_transaksi=$data_transaksi[id_transaksi] aria-label='Hapus transaksi' title='Hapus transaksi'
-				onclick=\"return confirm('Yakin ingin Menghapus $data_transaksi[id_transaksi]?');\">
+				data-confirm='Yakin ingin menghapus transaksi $transaction_id_html?'
+				data-confirm-title='Hapus Transaksi?'
+				data-confirm-message='Transaksi yang dihapus tidak dapat dikembalikan.'
+				data-confirm-name='Transaksi $transaction_id_html'
+				data-confirm-meta='Unit: $transaction_unit_html · Tanggal: $transaction_date_html'
+				data-confirm-price='Rp $formatted_price'
+				data-confirm-action='Hapus Transaksi'>
 				<svg class='icon' aria-hidden='true'><use href='config/assets/icons.svg#delete'></use></svg>
 				</a> 
 			</td>";

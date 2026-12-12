@@ -27,6 +27,9 @@
   <symbol id="delete" viewBox="0 0 24 24">
     <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" />
   </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="m6 6 12 12M18 6 6 18" />
+  </symbol>
   <symbol id="phone" viewBox="0 0 24 24">
     <path d="M7.2 3.5H5.5a2 2 0 0 0-2 2.2 16.8 16.8 0 0 0 14.8 14.8 2 2 0 0 0 2.2-2v-1.7a2 2 0 0 0-1.5-1.9l-3.1-.8a2 2 0 0 0-2 .7l-.7.9a13.2 13.2 0 0 1-4.4-4.4l.9-.7a2 2 0 0 0 .7-2l-.8-3.1a2 2 0 0 0-1.9-1.5Z" />
   </symbol>

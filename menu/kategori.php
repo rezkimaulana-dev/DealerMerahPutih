@@ -2,7 +2,7 @@
     <div class="page-heading">
         <div>
             <h1>Data Kategori</h1>
-            <p>Kelompokkan unit motor agar daftar inventaris lebih mudah dikelola.</p>
+            <p>Kelompok unit motor agar daftar inventaris lebih mudah dikelola.</p>
         </div>
         <?php if (cek_login_status()): ?>
             <a class="button button--primary" href="?page=tambah_data_kategori">

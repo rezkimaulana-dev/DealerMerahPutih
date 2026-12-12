@@ -3,6 +3,8 @@ session_start();
 $page = $_GET['page'] ?? 'home';
 include 'config/koneksi.php';
 include 'config/functions.php';
+$jenis_error = $_GET['error'] ?? '';
+$pesan_error = is_string($jenis_error) ? pesan_error($jenis_error) : null;
 
 if ($page == 'cek_login') {
 	$pesan = login($db);
@@ -46,10 +48,108 @@ if ($page == 'logout') {
     <main>
         <?php include 'konten.php' ?>
     </main>
+    <?php if ($pesan_error !== null): ?>
+        <dialog class="error-dialog" id="error-dialog" aria-labelledby="error-dialog-title" aria-describedby="error-dialog-message">
+            <div class="error-dialog__icon" aria-hidden="true">!</div>
+            <div class="error-dialog__content">
+                <p class="error-dialog__eyebrow">Terjadi kesalahan</p>
+                <h2 id="error-dialog-title">Permintaan tidak berhasil</h2>
+                <p id="error-dialog-message"><?= htmlspecialchars($pesan_error, ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
+            <form method="dialog" class="error-dialog__actions">
+                <button class="button button--primary" type="submit" autofocus>Dimengerti</button>
+            </form>
+        </dialog>
+    <?php endif; ?>
+    <dialog class="error-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+        <button class="confirm-dialog__close" type="button" aria-label="Tutup konfirmasi">
+            <svg class="icon" aria-hidden="true"><use href="config/assets/icons.svg#close"></use></svg>
+        </button>
+        <div class="confirm-dialog__heading">
+            <div class="error-dialog__icon confirm-dialog__icon" aria-hidden="true">
+                <svg class="icon"><use href="config/assets/icons.svg#delete"></use></svg>
+            </div>
+            <div class="error-dialog__content">
+                <p class="error-dialog__eyebrow confirm-dialog__eyebrow">Konfirmasi Penghapusan</p>
+                <h2 id="confirm-dialog-title">Hapus data?</h2>
+            </div>
+        </div>
+        <p class="confirm-dialog__message" id="confirm-dialog-message"></p>
+        <div class="confirm-dialog__item" id="confirm-dialog-item" hidden>
+            <div>
+                <strong id="confirm-dialog-name"></strong>
+                <p id="confirm-dialog-meta"></p>
+            </div>
+            <strong class="confirm-dialog__price" id="confirm-dialog-price"></strong>
+        </div>
+        <form method="dialog" class="error-dialog__actions confirm-dialog__actions">
+            <button class="button button--secondary" type="submit" value="cancel">Batal</button>
+            <button class="button button--danger" id="confirm-dialog-submit" type="submit" value="confirm">Hapus</button>
+        </form>
+    </dialog>
     <?php include 'footer.php' ?>
     <script>
         const navToggle = document.querySelector('.mobile-nav-toggle');
         const primaryNav = document.querySelector('.primary-nav');
+        const errorDialog = document.querySelector('#error-dialog');
+        const confirmDialog = document.querySelector('#confirm-dialog');
+        const confirmMessage = document.querySelector('#confirm-dialog-message');
+        const confirmTitle = document.querySelector('#confirm-dialog-title');
+        const confirmItem = document.querySelector('#confirm-dialog-item');
+        const confirmName = document.querySelector('#confirm-dialog-name');
+        const confirmMeta = document.querySelector('#confirm-dialog-meta');
+        const confirmPrice = document.querySelector('#confirm-dialog-price');
+        const confirmSubmit = document.querySelector('#confirm-dialog-submit');
+        const confirmClose = document.querySelector('.confirm-dialog__close');
+        let pendingConfirmationUrl = null;
+
+        if (errorDialog instanceof HTMLDialogElement) {
+            errorDialog.showModal();
+        }
+
+        if (
+            confirmDialog instanceof HTMLDialogElement
+            && confirmMessage
+            && confirmTitle
+            && confirmItem
+            && confirmName
+            && confirmMeta
+            && confirmPrice
+            && confirmSubmit
+            && confirmClose
+        ) {
+            document.querySelectorAll('[data-confirm]').forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    pendingConfirmationUrl = link.href;
+                    confirmMessage.textContent =
+                        link.getAttribute('data-confirm-message')
+                        ?? link.getAttribute('data-confirm')
+                        ?? '';
+                    confirmTitle.textContent = link.getAttribute('data-confirm-title') ?? 'Hapus data?';
+                    confirmName.textContent = link.getAttribute('data-confirm-name') ?? '';
+                    confirmMeta.textContent = link.getAttribute('data-confirm-meta') ?? '';
+                    confirmPrice.textContent = link.getAttribute('data-confirm-price') ?? '';
+                    confirmItem.hidden = !confirmName.textContent;
+                    confirmPrice.hidden = !confirmPrice.textContent;
+                    confirmSubmit.textContent = link.getAttribute('data-confirm-action') ?? 'Hapus';
+                    confirmDialog.returnValue = '';
+                    confirmDialog.showModal();
+                });
+            });
+
+            confirmDialog.addEventListener('close', () => {
+                const shouldProceed = confirmDialog.returnValue === 'confirm';
+                const targetUrl = pendingConfirmationUrl;
+                pendingConfirmationUrl = null;
+
+                if (shouldProceed && targetUrl) {
+                    window.location.assign(targetUrl);
+                }
+            });
+
+            confirmClose.addEventListener('click', () => confirmDialog.close('cancel'));
+        }
 
         if (navToggle && primaryNav) {
             navToggle.addEventListener('click', () => {
