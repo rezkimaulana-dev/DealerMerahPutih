@@ -11,32 +11,51 @@ function render_data_transaksi(mysqli $db) {
 
 function edit_data_transaksi(mysqli $db) {
   if ($_SERVER['REQUEST_METHOD'] === 'POST' && cek_login_status()) {
-    $id_transaksi = $_POST['id_transaksi'];
-    $id_unit = $_POST['id_unit'];
-    $id_sales = $_POST['id_sales'];
+    $id_transaksi = $_POST['id_transaksi'] ?? 0;
+    $id_unit = $_POST['id_unit'] ?? 0;
+    $id_sales = $_POST['id_sales'] ?? 0;
     $tgl_transaksi = $_POST['tgl_transaksi'] ?? '';
-    $harga_beli = $_POST['harga_beli'];
+    $harga_beli = $_POST['harga_beli'] ?? 0;
     $jenis_pembayaran = $_POST['jenis_pembayaran'] ?? '';
 
-    if ($id_unit <= 0 || $id_sales <= 0 || $tgl_transaksi === '' || $harga_beli <= 0 || $jenis_pembayaran === '') {
+    if ($id_transaksi <= 0 || $id_unit <= 0 || $id_sales <= 0 || $tgl_transaksi === '' || $harga_beli <= 0) {
         header("Location: dashboard.php?page=transaksi&error=invalid_id");
         exit;
     }
 
-    $stmt = $db->prepare("UPDATE transaksi SET ID_UNIT = ?, ID_SALES = ?, TGL_TRANSAKSI = ?, HARGA_BELI = ?, JENIS_PEMBAYARAN = ? WHERE ID_TRANSAKSI = ?");
-    $stmt->bind_param("iisisi", $id_unit, $id_sales, $tgl_transaksi, $harga_beli, $jenis_pembayaran, $id_transaksi);
-    if (!$stmt->execute()) {
-        die("Gagal update data: " . $stmt->error);
-    }
     try {
+        $db->begin_transaction();
+
+        $stmt = $db->prepare("UPDATE transaksi SET ID_UNIT = ?, ID_SALES = ?, TGL_TRANSAKSI = ?, HARGA_BELI = ?, JENIS_PEMBAYARAN = ? WHERE ID_TRANSAKSI = ?");
+        if (!$stmt) {
+            header("Location: dashboard.php?page=form_edit_transaksi&id_transaksi={$id_transaksi}&error=query_prepare");
+            exit;
+        }
+        $stmt->bind_param("iisisi", $id_unit, $id_sales, $tgl_transaksi, $harga_beli, $jenis_pembayaran, $id_transaksi);
         $stmt->execute();
         $stmt->close();
-        header("Location: dashboard.php?page=form_edit_transaksi&id_transaksi={$id_transaksi}");
-         exit;
+
+        $unit_status_stmt = $db->prepare("UPDATE unit SET STATUS = 'Terjual' WHERE ID_UNIT = ?");
+        if (!$unit_status_stmt) {
+            header("Location: dashboard.php?page=form_edit_transaksi&id_transaksi={$id_transaksi}&error=query_prepare");
+            exit;
+        }
+
+        $unit_status_stmt->bind_param("i", $id_unit);
+        $unit_status_stmt->execute();
+        $unit_status_stmt->close();
+
+        $db->commit();
+        header("Location: dashboard.php?page=transaksi");
+        exit;
     } catch (mysqli_sql_exception $e) {
-         $stmt->close();
-         header("Location: dashboard.php?page=form_edit_transaksi&id_transaksi={$id_transaksi}&error=update_failed");
-         exit;
+        $db->rollback();
+        header("Location: dashboard.php?page=transaksi&error=update_failed");
+        exit;
+    } catch (RuntimeException $e) {
+        $db->rollback();
+        header("Location: dashboard.php?page=transaksi&error=update_failed");
+        exit;
     }
   }
 }

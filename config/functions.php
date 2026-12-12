@@ -332,7 +332,7 @@ function ambil_data_sales_option(mysqli $db, string $aktif) {
 
 function ambil_data_unit_option(mysqli $db, string $aktif) {
 	if (!cek_login_status()) return;
-	$hasil_query = $db->query("SELECT id_unit, nama_unit FROM v_daftar_unit");
+	$hasil_query = $db->query("SELECT id_unit, nama_unit, status FROM v_daftar_unit ORDER BY id_unit ASC");
 
 	if(!$hasil_query)
 		echo "Ada masalah : ".$db->error;
@@ -341,7 +341,8 @@ function ambil_data_unit_option(mysqli $db, string $aktif) {
 			$id   = $data_unit['id_unit'];
 			$nama = $data_unit['nama_unit'];
 			$selected = ($id == $aktif) ? 'selected' : '';
-			echo "<option value=\"$id\" $selected>$nama</option>";
+			$id_dan_nama = ($id > 0) ? "$id - $nama" : "$nama";
+			echo "<option value=\"$id\" $selected>$id_dan_nama</option>";
 	}
 }
 ?>

@@ -27,7 +27,7 @@ if (cek_login_status()):
                 </tr>
             <?php endif; ?>
             <tr>
-                <td>Unit (Terjual)</td>
+                <td>Unit (Tersedia)</td>
                 <td><select name="id_unit">
                     <?php ambil_data_unit_option($db, $data['id_unit'] ?? '') ?>
                 </select></td>
