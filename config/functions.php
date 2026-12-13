@@ -275,12 +275,26 @@ function ambil_data_transaksi(mysqli $db) {
 		$transaction_id_html = htmlspecialchars((string) $data_transaksi['id_transaksi'], ENT_QUOTES, 'UTF-8');
 		$transaction_unit_html = htmlspecialchars((string) $data_transaksi['nama_unit'], ENT_QUOTES, 'UTF-8');
 		$transaction_date_html = htmlspecialchars((string) $data_transaksi['tgl_transaksi'], ENT_QUOTES, 'UTF-8');
+		$unit_image_name = basename((string) ($data_transaksi['gambar'] ?? ''));
+		$unit_image_src = 'config/assets/logo_dealer.png';
+		$unit_image_is_placeholder = true;
+		if ($unit_image_name !== '' && is_file(__DIR__ . '/assets/' . $unit_image_name)) {
+			$unit_image_src = 'config/assets/' . rawurlencode($unit_image_name);
+			$unit_image_is_placeholder = false;
+		}
+		$unit_thumbnail_class = $unit_image_is_placeholder ? ' unit-thumbnail--placeholder' : '';
+		$unit_image_alt = htmlspecialchars('Foto ' . (string) $data_transaksi['nama_unit'], ENT_QUOTES, 'UTF-8');
 
 		echo "
-			<tr>
+			<tr class='unit-row--admin'>
 				<td>".$nomor++."</td>
 				<td class='transaction-id'><strong>$data_transaksi[id_transaksi]</strong></td>
-				<td class='transaction-unit'><strong>$data_transaksi[nama_unit]</strong></td>
+				<td class='unit-name'>
+				<div class='unit-name__content'>
+					<img class='unit-thumbnail$unit_thumbnail_class' src='$unit_image_src' alt='$unit_image_alt' loading='lazy'>
+					<strong>$data_transaksi[nama_unit]</strong>
+				</div>
+				</td>
 				<td>$data_transaksi[nama]</td>
 				<td class='transaction-date'>$data_transaksi[tgl_transaksi]</td>
 				<td class='transaction-price'>Rp $formatted_price</td>
