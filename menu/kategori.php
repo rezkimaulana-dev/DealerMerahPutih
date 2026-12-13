@@ -12,6 +12,14 @@
         <?php endif; ?>
     </div>
 
+    <div class="table-toolbar">
+        <label class="search-field">
+            <span class="visually-hidden">Cari kategori motor</span>
+            <svg class="icon search-field__icon" aria-hidden="true"><use href="config/assets/icons.svg#search"></use></svg>
+            <input type="search" data-table-search placeholder="Cari nama atau id kategori...">
+        </label>
+    </div>
+
     <div class="table-wrapper mobile-card-wrapper">
         <table class="data-table category-table">
             <thead>

@@ -16,7 +16,13 @@
             </a>
         </div>
     </div>
-
+    <div class="table-toolbar">
+        <label class="search-field">
+            <span class="visually-hidden">Cari transaksi unit motor</span>
+            <svg class="icon search-field__icon" aria-hidden="true"><use href="config/assets/icons.svg#search"></use></svg>
+            <input type="search" data-table-search placeholder="Cari nama transaksi unit...">
+        </label>
+    </div>
     <div class="table-wrapper mobile-card-wrapper">
         <table class="data-table transaction-table">
             <thead>
