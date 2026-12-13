@@ -84,7 +84,7 @@ function status_kondisi(string $aktif) {
 }
 
 function status_pembayaran(string $aktif) {
-    $opsi = ['Tunia', 'Kredit'];
+    $opsi = ['Tunai', 'Kredit'];
 
     foreach ($opsi as $status) {
         $selected = ($aktif === $status) ? ' selected' : '';
